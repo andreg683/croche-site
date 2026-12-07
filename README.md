@@ -116,7 +116,7 @@ REGRA DE BANCO DE DADOS (OBRIGATÓRIA): nunca usar DROP + CREATE em tabelas exis
 
 This project was built with [Lovable](https://lovable.dev).
 
-**Live app**: https://crochedozeroaoencanto.lovable.app
+**Live app**: https://croche-site.vercel.app
 
 ## Build with Lovable
 

@@ -14,7 +14,7 @@ import { ThemeStyle } from "@/components/site/ThemeStyle";
 import type { ThemeConfig } from "@/lib/theme";
 import shareImage from "@/assets/croche-hero.webp.asset.json";
 
-const PAGE_URL = "https://vivendodeperfumes.lovable.app/";
+const PAGE_URL = "https://croche-site.vercel.app/";
 const PAGE_TITLE = "Crochê do Zero ao Encanto";
 const PAGE_DESCRIPTION =
   "Um guia visual e passo a passo para aprender crochê desde os pontos básicos, desenvolver suas habilidades e criar peças artesanais.";
