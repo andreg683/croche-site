@@ -125,7 +125,7 @@ function palette(
 }
 
 export const PALETTES: Palette[] = [
-  { name: "Original Crochê do Zero ao Encanto", colors: DEFAULT_COLORS },
+  { name: "Original 301 Receitas de Bolsas de Crochê", colors: DEFAULT_COLORS },
   palette("Azul profissional", {
     primary: "#1d6fd8",
     secondary: "#14335c",

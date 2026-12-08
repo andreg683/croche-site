@@ -11,9 +11,9 @@ import { Switch } from "@/components/ui/switch";
 
 export const Route = createFileRoute("/_admin/admin/ordem")({
   head: () => ({ meta: [
-    { title: "Ordem e visibilidade — Crochê do Zero ao Encanto" },
+    { title: "Ordem e visibilidade — 301 Receitas de Bolsas de Crochê" },
     { name: "description", content: "Organize as seções da página de crochê." },
-    { property: "og:title", content: "Ordem e visibilidade — Crochê do Zero ao Encanto" },
+    { property: "og:title", content: "Ordem e visibilidade — 301 Receitas de Bolsas de Crochê" },
     { property: "og:description", content: "Organize as seções da página de crochê." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },

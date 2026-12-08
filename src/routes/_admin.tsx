@@ -30,7 +30,7 @@ function AdminLayout() {
     <div className="flex min-h-screen flex-col bg-muted/30 md:flex-row">
       <aside className="border-b border-border bg-card p-4 md:w-72 md:border-b-0 md:border-r">
         <Link to="/admin" className="block text-lg font-bold text-foreground">
-          Painel Crochê do Zero ao Encanto
+          Painel 301 Receitas de Bolsas de Crochê
         </Link>
         <nav className="mt-4 space-y-1">
           <Link

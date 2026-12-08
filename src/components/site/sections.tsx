@@ -337,7 +337,7 @@ export function SolucaoSection({ content }: { content?: BlockContent | undefined
             
             <img
               src={image}
-              alt="Mockup do método Crochê do Zero ao Encanto"
+              alt="Mockup do método 301 Receitas de Bolsas de Crochê"
               width={1408}
               height={1056}
               loading="lazy"
@@ -689,7 +689,7 @@ function BasicPlan({ plan }: { plan: Record<string, Json> }) {
           </span>
         </p>
       </div>
-      {image ? <img src={image} alt="Método incluído no Plano Básico: Crochê do Zero ao Encanto" loading="lazy" className="mx-auto mt-6 aspect-[4/5] w-full max-w-60 rounded-lg object-contain" /> : null}
+      {image ? <img src={image} alt="Método incluído no Plano Básico: 301 Receitas de Bolsas de Crochê" loading="lazy" className="mx-auto mt-6 aspect-[4/5] w-full max-w-60 rounded-lg object-contain" /> : null}
       <p className="mt-6 text-xs font-extrabold uppercase tracking-widest text-ve-muted">
         <T c={plan} k="access_title" />
       </p>
@@ -1113,7 +1113,7 @@ export const SECTION_COMPONENTS: Record<
 /* ------------------------------------------------------------------ */
 
 const EXIT_POPUP_ITEMS = [
-  "Crochê do Zero ao Encanto — Método principal.",
+  "301 Receitas de Bolsas de Crochê — Método principal.",
   "Bônus: Do Crochê à Venda.",
   "Bônus: Calculadora e Guia de Precificação.",
   "Bônus: Bolsas de Crochê.",

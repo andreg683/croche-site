@@ -10,9 +10,9 @@ import { Textarea } from "@/components/ui/textarea";
 
 export const Route = createFileRoute("/_admin/admin/scripts")({
   head: () => ({ meta: [
-    { title: "Scripts — Crochê do Zero ao Encanto" },
+    { title: "Scripts — 301 Receitas de Bolsas de Crochê" },
     { name: "description", content: "Gerencie as integrações da página de crochê." },
-    { property: "og:title", content: "Scripts — Crochê do Zero ao Encanto" },
+    { property: "og:title", content: "Scripts — 301 Receitas de Bolsas de Crochê" },
     { property: "og:description", content: "Gerencie as integrações da página de crochê." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },

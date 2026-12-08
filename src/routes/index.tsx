@@ -15,7 +15,7 @@ import type { ThemeConfig } from "@/lib/theme";
 import shareImage from "@/assets/croche-hero.webp.asset.json";
 
 const PAGE_URL = "https://croche-site.vercel.app/";
-const PAGE_TITLE = "Crochê do Zero ao Encanto";
+const PAGE_TITLE = "301 Receitas de Bolsas de Crochê";
 const PAGE_DESCRIPTION =
   "Um guia visual e passo a passo para aprender crochê desde os pontos básicos, desenvolver suas habilidades e criar peças artesanais.";
 const SHARE_IMAGE_URL = new URL(shareImage.url, PAGE_URL).href;
@@ -50,7 +50,7 @@ export const Route = createFileRoute("/")({
       { property: "og:image:height", content: "1024" },
       {
         property: "og:image:alt",
-        content: "Crochê do Zero ao Encanto — capa ilustrativa do método com agulha e novelos",
+        content: "301 Receitas de Bolsas de Crochê — capa ilustrativa do método com agulha e novelos",
       },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: PAGE_TITLE },

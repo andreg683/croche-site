@@ -8,9 +8,9 @@ import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/_admin/admin/analytics")({
   head: () => ({ meta: [
-    { title: "Analytics — Crochê do Zero ao Encanto" },
+    { title: "Analytics — 301 Receitas de Bolsas de Crochê" },
     { name: "description", content: "Acompanhe visitas e checkouts da página de crochê." },
-    { property: "og:title", content: "Analytics — Crochê do Zero ao Encanto" },
+    { property: "og:title", content: "Analytics — 301 Receitas de Bolsas de Crochê" },
     { property: "og:description", content: "Acompanhe visitas e checkouts da página de crochê." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },

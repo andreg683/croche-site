@@ -9,10 +9,10 @@ export const Route = createFileRoute("/admin/login")({
   ssr: false,
   head: () => ({
     meta: [
-      { title: "Área administrativa — Crochê do Zero ao Encanto" },
+      { title: "Área administrativa — 301 Receitas de Bolsas de Crochê" },
       { name: "description", content: "Acesso restrito ao painel de edição da página." },
       { name: "robots", content: "noindex" },
-      { property: "og:title", content: "Área administrativa — Crochê do Zero ao Encanto" },
+      { property: "og:title", content: "Área administrativa — 301 Receitas de Bolsas de Crochê" },
       { property: "og:description", content: "Acesso restrito ao painel de edição da página." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -47,7 +47,7 @@ function AdminLogin() {
         onSubmit={handleSubmit}
         className="w-full max-w-sm space-y-4 rounded-xl border border-border bg-card p-6 shadow-sm"
       >
-        <h1 className="text-xl font-bold text-foreground">Painel Crochê do Zero ao Encanto</h1>
+        <h1 className="text-xl font-bold text-foreground">Painel 301 Receitas de Bolsas de Crochê</h1>
         <div className="space-y-2">
           <Label htmlFor="email">E-mail</Label>
           <Input

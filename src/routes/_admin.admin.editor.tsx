@@ -27,10 +27,10 @@ import { Input } from "@/components/ui/input";
 
 export const Route = createFileRoute("/_admin/admin/editor")({
   head: () => ({ meta: [
-    { title: "Editor visual — Crochê do Zero ao Encanto" },
-    { name: "description", content: "Personalize a página de Crochê do Zero ao Encanto." },
-    { property: "og:title", content: "Editor visual — Crochê do Zero ao Encanto" },
-    { property: "og:description", content: "Personalize a página de Crochê do Zero ao Encanto." },
+    { title: "Editor visual — 301 Receitas de Bolsas de Crochê" },
+    { name: "description", content: "Personalize a página de 301 Receitas de Bolsas de Crochê." },
+    { property: "og:title", content: "Editor visual — 301 Receitas de Bolsas de Crochê" },
+    { property: "og:description", content: "Personalize a página de 301 Receitas de Bolsas de Crochê." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
     { name: "robots", content: "noindex" },

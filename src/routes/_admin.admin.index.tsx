@@ -3,10 +3,10 @@ import { BLOCKS } from "@/lib/blocks";
 
 export const Route = createFileRoute("/_admin/admin/")({
   head: () => ({ meta: [
-    { title: "Blocos da página — Crochê do Zero ao Encanto" },
-    { name: "description", content: "Gerencie o conteúdo de Crochê do Zero ao Encanto." },
-    { property: "og:title", content: "Blocos da página — Crochê do Zero ao Encanto" },
-    { property: "og:description", content: "Gerencie o conteúdo de Crochê do Zero ao Encanto." },
+    { title: "Blocos da página — 301 Receitas de Bolsas de Crochê" },
+    { name: "description", content: "Gerencie o conteúdo de 301 Receitas de Bolsas de Crochê." },
+    { property: "og:title", content: "Blocos da página — 301 Receitas de Bolsas de Crochê" },
+    { property: "og:description", content: "Gerencie o conteúdo de 301 Receitas de Bolsas de Crochê." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
     { name: "robots", content: "noindex" },

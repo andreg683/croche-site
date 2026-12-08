@@ -12,9 +12,9 @@ import { Switch } from "@/components/ui/switch";
 
 export const Route = createFileRoute("/_admin/admin/notificacoes")({
   head: () => ({ meta: [
-    { title: "Notificações — Crochê do Zero ao Encanto" },
+    { title: "Notificações — 301 Receitas de Bolsas de Crochê" },
     { name: "description", content: "Gerencie as notificações da página de crochê." },
-    { property: "og:title", content: "Notificações — Crochê do Zero ao Encanto" },
+    { property: "og:title", content: "Notificações — 301 Receitas de Bolsas de Crochê" },
     { property: "og:description", content: "Gerencie as notificações da página de crochê." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },

@@ -12,7 +12,7 @@
 - [x] Destacar produto principal e quatro bônus exclusivos no Plano Completo, preservando preços e checkout.
 - [x] Verificar exclusividade dos bônus e apresentação no celular e computador.
 
-# Crochê do Zero ao Encanto
+# 301 Receitas de Bolsas de Crochê
 - [x] Criar capas, mockups individuais e composição do kit.
 - [x] Adaptar conteúdo, cores, editor e compartilhamento preservando estrutura e integrações.
 - [x] Atualizar Básico para R$ 13,90 e manter Completo R$ 37,90 e checkouts atuais.
