@@ -36,14 +36,14 @@ export const CROCHET_CONTENT = {
   },
   solucao: {
     title: 'Seu guia para aprender *do zero.*',
-    text: '301 Receitas de Bolsas de Crochê é um método visual e passo a passo para quem deseja começar, mesmo sem experiência. Conheça os pontos básicos, pratique os movimentos e desenvolva suas habilidades para criar peças artesanais.',
+    text: '301 Receitas de Bolsas de Crochê é um material visual e passo a passo para quem deseja começar, mesmo sem experiência. Conheça os pontos básicos, pratique os movimentos e desenvolva suas habilidades para criar peças artesanais.',
     image_url: main.url,
-    image_caption: 'Representação ilustrativa do método. Você recebe um material digital, não um livro físico.',
+    image_caption: 'Representação ilustrativa do material. Você recebe um material digital, não um livro físico.',
     benefits: ['Orientações para iniciantes', 'Ensino dos pontos básicos', 'Aprendizado visual e passo a passo', 'Prática no seu próprio ritmo'],
   },
   bonus: {
     title: 'SEUS BÔNUS *ESTÃO AQUI!*',
-    subtitle: 'No Plano Completo, você recebe o método principal e estes quatro materiais complementares para explorar novas possibilidades no crochê.',
+    subtitle: 'No Plano Completo, você recebe o material principal e estes quatro materiais complementares para explorar novas possibilidades no crochê.',
     items: [
       { tag: 'BÔNUS 01', icon: 'livro', image_url: sale.url, title: 'DO CROCHÊ À VENDA', text: 'Um guia prático para quem deseja transformar o aprendizado do crochê em uma oportunidade de comercializar suas próprias peças.' },
       { tag: 'BÔNUS 02', icon: 'calculadora', image_url: pricing.url, title: 'CALCULADORA E GUIA DE PRECIFICAÇÃO', text: 'Um material para ajudar a calcular os custos de produção e entender como definir preços para suas peças artesanais.' },
@@ -51,7 +51,7 @@ export const CROCHET_CONTENT = {
       { tag: 'BÔNUS 04', icon: 'presente', image_url: colorGuide.url, title: 'GUIA DAS COMBINAÇÕES PERFEITAS DE CORES', text: 'Um guia visual para aprender a combinar cores e criar peças de crochê mais harmoniosas.' },
     ],
     footer_text: 'SEU APRENDIZADO GANHA NOVAS POSSIBILIDADES NO PLANO COMPLETO.',
-    footer_description: 'O método 301 Receitas de Bolsas de Crochê e os quatro bônus, reunidos em um acesso digital.',
+    footer_description: 'O 301 Receitas de Bolsas de Crochê e os quatro bônus, reunidos em um acesso digital.',
     cta_label: 'QUERO O PLANO COMPLETO',
   },
   o_que_muda: {
@@ -64,17 +64,17 @@ export const CROCHET_CONTENT = {
   },
   planos: {
     title: 'Escolha como você quer *começar.*',
-    subtitle: 'O método principal no Plano Básico ou o método acompanhado dos quatro bônus no Plano Completo.',
+    subtitle: 'O material principal no Plano Básico ou o material acompanhado dos quatro bônus no Plano Completo.',
     plans: [
-      { name: 'Plano Completo', badge: 'MAIS COMPLETO', description: 'Seu guia de crochê para iniciantes acompanhado de quatro materiais complementares.', image_url: kit.url, price: 'R$ 37,90', price_note: 'no Pix', access_title: 'PRODUTO PRINCIPAL', items: ['Método 301 Receitas de Bolsas de Crochê'], bonus_block_key: 'bonus', bonus_title: '4 BÔNUS EXCLUSIVOS DO PLANO COMPLETO', offer_highlight: 'NO PLANO COMPLETO, VOCÊ LEVA O MÉTODO + OS 4 BÔNUS EXCLUSIVOS!', button_text: 'QUERO APRENDER CROCHÊ COM O PLANO COMPLETO', button_url: CHECKOUT_LINKS.complete },
-      { name: 'Plano Básico', badge: '', description: 'O primeiro passo para aprender crochê do zero.', image_url: main.url, price: 'R$ 13,90', price_note: 'no Pix', access_title: 'SEU ACESSO', items: ['Método 301 Receitas de Bolsas de Crochê'], button_text: 'QUERO APRENDER CROCHÊ', button_url: CHECKOUT_LINKS.basic },
+      { name: 'Plano Completo', badge: 'MAIS COMPLETO', description: 'Seu guia de crochê para iniciantes acompanhado de quatro materiais complementares.', image_url: kit.url, price: 'R$ 37,90', price_note: 'no Pix', access_title: 'PRODUTO PRINCIPAL', items: ['301 Receitas de Bolsas de Crochê'], bonus_block_key: 'bonus', bonus_title: '4 BÔNUS EXCLUSIVOS DO PLANO COMPLETO', offer_highlight: 'NO PLANO COMPLETO, VOCÊ LEVA O 301 RECEITAS DE BOLSAS DE CROCHÊ + OS 4 BÔNUS EXCLUSIVOS!', button_text: 'QUERO APRENDER CROCHÊ COM O PLANO COMPLETO', button_url: CHECKOUT_LINKS.complete },
+      { name: 'Plano Básico', badge: '', description: 'O primeiro passo para aprender crochê do zero.', image_url: main.url, price: 'R$ 13,90', price_note: 'no Pix', access_title: 'SEU ACESSO', items: ['301 Receitas de Bolsas de Crochê'], button_text: 'QUERO APRENDER CROCHÊ', button_url: CHECKOUT_LINKS.basic },
     ],
   },
   sobre_criador: {
     title: 'Aprenda com calma. *Crie no seu ritmo.*',
     items: [
       { question: 'Por onde começo?', answer: 'Comece pelas orientações iniciais e pelos pontos básicos do guia. Reserve um tempo para praticar cada movimento antes de avançar.' },
-      { question: 'O que preciso para praticar?', answer: 'Agulha e linha de crochê adequadas ao seu trabalho. Os materiais físicos são adquiridos separadamente e não acompanham o método.' },
+      { question: 'O que preciso para praticar?', answer: 'Agulha e linha de crochê adequadas ao seu trabalho. Os materiais físicos são adquiridos separadamente e não acompanham o material.' },
       { question: 'Como posso evoluir?', answer: 'Pratique com regularidade e retome as orientações sempre que precisar. Seu desenvolvimento acontece no seu próprio ritmo.' },
     ],
   },
@@ -82,10 +82,10 @@ export const CROCHET_CONTENT = {
     title: 'Perguntas *frequentes.*',
     items: [
       { question: 'Posso começar sem experiência em crochê?', answer: 'Sim. 301 Receitas de Bolsas de Crochê foi pensado para iniciantes e apresenta orientações visuais e passo a passo desde os pontos básicos.' },
-      { question: 'O material é digital ou físico?', answer: 'É um método digital. Não enviamos livros impressos, agulhas, linhas ou peças de crochê. As imagens são representações ilustrativas dos materiais.' },
+      { question: 'O material é digital ou físico?', answer: 'É um material digital. Não enviamos livros impressos, agulhas, linhas ou peças de crochê. As imagens são representações ilustrativas dos materiais.' },
       { question: 'Como recebo meu acesso?', answer: 'Após a confirmação do pagamento, você recebe o acesso no e-mail informado na compra. Confira seus dados antes de finalizar.' },
       { question: 'O que encontro no guia principal?', answer: 'Orientações visuais e passo a passo para começar no crochê, aprender os pontos básicos e desenvolver suas habilidades com a prática.' },
-      { question: 'Os quatro bônus estão nos dois planos?', answer: 'Não. O Plano Básico inclui somente o método 301 Receitas de Bolsas de Crochê. Os quatro bônus são exclusivos do Plano Completo.' },
+      { question: 'Os quatro bônus estão nos dois planos?', answer: 'Não. O Plano Básico inclui somente o 301 Receitas de Bolsas de Crochê. Os quatro bônus são exclusivos do Plano Completo.' },
       { question: 'Tenho garantia?', answer: 'Sim. Você tem 7 dias de garantia nos dois planos. Se o material não for para você, solicite o reembolso pela plataforma de pagamento dentro desse prazo.' },
     ],
   },

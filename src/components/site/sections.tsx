@@ -337,7 +337,7 @@ export function SolucaoSection({ content }: { content?: BlockContent | undefined
             
             <img
               src={image}
-              alt="Mockup do método 301 Receitas de Bolsas de Crochê"
+              alt="Mockup do 301 Receitas de Bolsas de Crochê"
               width={1408}
               height={1056}
               loading="lazy"
@@ -689,7 +689,7 @@ function BasicPlan({ plan }: { plan: Record<string, Json> }) {
           </span>
         </p>
       </div>
-      {image ? <img src={image} alt="Método incluído no Plano Básico: 301 Receitas de Bolsas de Crochê" loading="lazy" className="mx-auto mt-6 aspect-[4/5] w-full max-w-60 rounded-lg object-contain" /> : null}
+      {image ? <img src={image} alt="Material incluído no Plano Básico: 301 Receitas de Bolsas de Crochê" loading="lazy" className="mx-auto mt-6 aspect-[4/5] w-full max-w-60 rounded-lg object-contain" /> : null}
       <p className="mt-6 text-xs font-extrabold uppercase tracking-widest text-ve-muted">
         <T c={plan} k="access_title" />
       </p>
@@ -1113,7 +1113,7 @@ export const SECTION_COMPONENTS: Record<
 /* ------------------------------------------------------------------ */
 
 const EXIT_POPUP_ITEMS = [
-  "301 Receitas de Bolsas de Crochê — Método principal.",
+  "301 Receitas de Bolsas de Crochê — Material principal.",
   "Bônus: Do Crochê à Venda.",
   "Bônus: Calculadora e Guia de Precificação.",
   "Bônus: Bolsas de Crochê.",
@@ -1170,7 +1170,7 @@ export function ExitIntentPopup() {
           Espere! Aproveite o pacote completo de crochê!
         </h2>
         <p className="mt-3 text-sm text-ve-bg/80">
-          Tenha acesso ao método principal e aos quatro materiais extras por apenas:
+          Tenha acesso ao material principal e aos quatro materiais extras por apenas:
         </p>
         <p className="mt-2 text-4xl font-extrabold text-ve-blue sm:text-5xl">R$ {EXIT_POPUP_PRICE}</p>
         <p className="mt-3 text-sm text-ve-bg/80">
