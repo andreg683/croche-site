@@ -10,7 +10,7 @@ describe('Crochet offer rules', () => {
   it('includes all four bonuses exclusively in the complete plan', () => {
     assert.equal(CROCHET_CONTENT.planos.plans[0]?.bonus_block_key, 'bonus');
     assert.equal(CROCHET_CONTENT.planos.plans[1]?.bonus_block_key, undefined);
-    assert.deepEqual(CROCHET_CONTENT.planos.plans[1]?.items, ['E-book Crochê do Zero ao Encanto']);
+    assert.deepEqual(CROCHET_CONTENT.planos.plans[1]?.items, ['Método Crochê do Zero ao Encanto']);
   });
   it('sets the basic price to R$ 13,90', () => assert.equal(CROCHET_CONTENT.planos.plans[1]?.price, 'R$ 13,90'));
   it('keeps the complete price at R$ 37,90', () => assert.equal(CROCHET_CONTENT.planos.plans[0]?.price, 'R$ 37,90'));

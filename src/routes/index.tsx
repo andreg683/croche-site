@@ -50,7 +50,7 @@ export const Route = createFileRoute("/")({
       { property: "og:image:height", content: "1024" },
       {
         property: "og:image:alt",
-        content: "Crochê do Zero ao Encanto — capa ilustrativa do e-book com agulha e novelos",
+        content: "Crochê do Zero ao Encanto — capa ilustrativa do método com agulha e novelos",
       },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: PAGE_TITLE },

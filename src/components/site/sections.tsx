@@ -253,7 +253,7 @@ export function HeroSection({ content }: { content?: BlockContent | undefined })
         <span className="text-xs font-semibold uppercase text-ve-blue-light">CROCHÊ · APRENDIZADO · CRIAÇÃO</span>
         <span className="hidden items-center gap-2 text-xs text-ve-muted @xl/page:inline-flex"><Lock className="h-3 w-3" /> Material digital</span>
       </div>
-      {image ? <img src={image} alt="Crochê do Zero ao Encanto — mockup do e-book com agulha e novelos" width={1536} height={1024} fetchPriority="high" className="perfume-hero-photo absolute inset-0 h-full w-full object-cover" /> : null}
+      {image ? <img src={image} alt="Crochê do Zero ao Encanto — mockup do método com agulha e novelos" width={1536} height={1024} fetchPriority="high" className="perfume-hero-photo absolute inset-0 h-full w-full object-cover" /> : null}
       <div className="relative z-10 mx-auto max-w-6xl px-5 pb-14 pt-10 @4xl/page:pb-20 @4xl/page:pt-20">
         <div className="perfume-hero-copy">
           <p className="mb-5 text-xs font-bold uppercase text-ve-blue-light">UM NOVO COMEÇO, PONTO A PONTO</p>
@@ -337,7 +337,7 @@ export function SolucaoSection({ content }: { content?: BlockContent | undefined
             
             <img
               src={image}
-              alt="Mockup do e-book Crochê do Zero ao Encanto"
+              alt="Mockup do método Crochê do Zero ao Encanto"
               width={1408}
               height={1056}
               loading="lazy"
@@ -689,7 +689,7 @@ function BasicPlan({ plan }: { plan: Record<string, Json> }) {
           </span>
         </p>
       </div>
-      {image ? <img src={image} alt="E-book incluído no Plano Básico: Crochê do Zero ao Encanto" loading="lazy" className="mx-auto mt-6 aspect-[4/5] w-full max-w-60 rounded-lg object-contain" /> : null}
+      {image ? <img src={image} alt="Método incluído no Plano Básico: Crochê do Zero ao Encanto" loading="lazy" className="mx-auto mt-6 aspect-[4/5] w-full max-w-60 rounded-lg object-contain" /> : null}
       <p className="mt-6 text-xs font-extrabold uppercase tracking-widest text-ve-muted">
         <T c={plan} k="access_title" />
       </p>
@@ -1113,7 +1113,7 @@ export const SECTION_COMPONENTS: Record<
 /* ------------------------------------------------------------------ */
 
 const EXIT_POPUP_ITEMS = [
-  "Crochê do Zero ao Encanto — E-book principal.",
+  "Crochê do Zero ao Encanto — Método principal.",
   "Bônus: Do Crochê à Venda.",
   "Bônus: Calculadora e Guia de Precificação.",
   "Bônus: Bolsas de Crochê.",
@@ -1170,7 +1170,7 @@ export function ExitIntentPopup() {
           Espere! Aproveite o pacote completo de crochê!
         </h2>
         <p className="mt-3 text-sm text-ve-bg/80">
-          Tenha acesso ao e-book principal e aos quatro materiais extras por apenas:
+          Tenha acesso ao método principal e aos quatro materiais extras por apenas:
         </p>
         <p className="mt-2 text-4xl font-extrabold text-ve-blue sm:text-5xl">R$ {EXIT_POPUP_PRICE}</p>
         <p className="mt-3 text-sm text-ve-bg/80">
