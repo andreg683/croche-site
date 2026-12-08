@@ -253,7 +253,7 @@ export function HeroSection({ content }: { content?: BlockContent | undefined })
         <span className="text-xs font-semibold uppercase text-ve-blue-light">CROCHÊ · APRENDIZADO · CRIAÇÃO</span>
         <span className="hidden items-center gap-2 text-xs text-ve-muted @xl/page:inline-flex"><Lock className="h-3 w-3" /> Material digital</span>
       </div>
-      {image ? <img src={image} alt="Crochê do Zero ao Encanto — mockup do método com agulha e novelos" width={1536} height={1024} fetchPriority="high" className="perfume-hero-photo absolute inset-0 h-full w-full object-cover" /> : null}
+      {image ? <img src={image} alt="Senhora sorridente fazendo crochê em uma mesa de madeira" width={1536} height={1024} fetchPriority="high" loading="eager" decoding="async" className="perfume-hero-photo" /> : null}
       <div className="relative z-10 mx-auto max-w-6xl px-5 pb-14 pt-10 @4xl/page:pb-20 @4xl/page:pt-20">
         <div className="perfume-hero-copy">
           <p className="mb-5 text-xs font-bold uppercase text-ve-blue-light">UM NOVO COMEÇO, PONTO A PONTO</p>

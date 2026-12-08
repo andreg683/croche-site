@@ -341,21 +341,45 @@
 .vt-theme .vt-btn::after { display: none; }
 .ve-glow-text, .ve-hero-title .text-brand-green { background: none; color: var(--ve-blue-light); }
 .perfume-hero { min-height: 680px; }
-.perfume-hero-photo { object-fit: contain; object-position: right center; }
+/* Hero photo: sits on the right and fades into the page background (no hard edges). */
+.perfume-hero-photo {
+  position: absolute; top: 0; bottom: 0; right: 0;
+  width: min(64%, 1120px); height: 100%;
+  object-fit: cover; object-position: 50% 18%;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 40%), linear-gradient(to bottom, #000 82%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent 0%, #000 40%), linear-gradient(to bottom, #000 82%, transparent 100%);
+  mask-composite: intersect;
+}
+@container page (min-width: 801px) and (max-width: 1180px) {
+  .perfume-hero-photo { width: 54%; object-position: 58% 18%; }
+}
+@container page (min-width: 1500px) {
+  .perfume-hero-photo {
+    right: calc((100% - 1500px) / 2);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 40%, #000 90%, transparent 100%), linear-gradient(to bottom, #000 82%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 40%, #000 90%, transparent 100%), linear-gradient(to bottom, #000 82%, transparent 100%);
+  }
+}
 .perfume-hero-copy { width: 52%; }
 .perfume-hero-title { font-size: 42px; line-height: 1.14; max-width: 600px; text-wrap: balance; }
 .perfume-hero-subtitle { max-width: 510px; font-size: 17px; line-height: 1.75; }
 .perfume-section-number { color: var(--ve-blue-light); font-size: 12px; }
 @container page (max-width: 800px) {
   .perfume-hero { min-height: auto; padding-bottom: 28px; }
-  .perfume-hero-photo { position: relative; width: 100%; height: 330px; object-fit: cover; object-position: right center; }
+  .perfume-hero-photo {
+    position: relative; display: block; width: 100%; height: auto; max-height: 460px;
+    aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 12%;
+    -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+  }
   .perfume-hero-copy { width: 100%; }
   .perfume-hero-title { font-size: 36px; }
   .perfume-hero-subtitle { font-size: 16px; }
 }
 @container page (max-width: 440px) {
   .perfume-hero-title { font-size: 28px; line-height: 1.18; }
-  .perfume-hero-photo { height: 300px; width: 100%; max-width: 100%; margin-left: 0; }
+  .perfume-hero-photo { width: 100%; max-width: 100%; margin-left: 0; }
   .perfume-hero > .relative.z-10:last-child { padding-top: 24px; padding-bottom: 20px; }
   .perfume-hero-subtitle { line-height: 1.6; margin-top: 16px; }
   .perfume-hero-copy > ul { margin-top: 18px; padding-top: 14px; }

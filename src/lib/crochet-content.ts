@@ -1,4 +1,3 @@
-import hero from '@/assets/croche-hero.webp.asset.json';
 import main from '@/assets/croche-main.png.asset.json';
 import kit from '@/assets/croche-kit.webp.asset.json';
 import stitches from '@/assets/croche-pontos.webp.asset.json';
@@ -16,7 +15,7 @@ export const CROCHET_CONTENT = {
     headline: 'Transforme Fios em uma Fonte de Renda: Aprenda a Criar Peças Lindas de Crochê para *Faturar até R$ 5 Mil por Mês* Trabalhando de Casa',
     subheadline: 'Aprenda crochê do zero e descubra o que você pode criar com suas próprias mãos. Um guia visual e passo a passo para aprender os pontos básicos, desenvolver suas habilidades e começar a criar lindas peças de crochê.',
     highlights: ['Para iniciantes', 'Aprendizado visual', 'Material digital'],
-    image_url: hero.url,
+    image_url: '/images/croche-hero.webp',
     cta_label: 'QUERO APRENDER CROCHÊ',
     cta_note: 'Acesso por e-mail após a confirmação do pagamento.',
   },
