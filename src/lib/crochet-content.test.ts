@@ -4,7 +4,7 @@ import { CROCHET_CONTENT } from './crochet-content';
 
 describe('Crochet offer rules', () => {
   it('includes the four requested materials in order', () => {
-    assert.deepEqual(CROCHET_CONTENT.bonus.items.map(b => b.title), ['DO CROCHÊ À VENDA', 'CALCULADORA E GUIA DE PRECIFICAÇÃO', '301 RECEITAS DE BOLSAS DE CROCHÊ', 'GUIA DAS COMBINAÇÕES PERFEITAS DE CORES']);
+    assert.deepEqual(CROCHET_CONTENT.bonus.items.map(b => b.title), ['DO CROCHÊ À VENDA', 'CALCULADORA E GUIA DE PRECIFICAÇÃO', 'BOLSAS DE CROCHÊ', 'GUIA DAS COMBINAÇÕES PERFEITAS DE CORES']);
     assert.equal(new Set(CROCHET_CONTENT.bonus.items.map(b => b.image_url)).size, 4);
   });
   it('includes all four bonuses exclusively in the complete plan', () => {
