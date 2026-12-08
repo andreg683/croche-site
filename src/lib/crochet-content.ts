@@ -5,7 +5,7 @@ import practice from '@/assets/croche-pratica.webp.asset.json';
 import colors from '@/assets/croche-combinacoes.webp.asset.json';
 import sale from '@/assets/croche-venda.png.asset.json';
 import pricing from '@/assets/croche-preco.png.asset.json';
-import bags from '@/assets/croche-bolsas.png.asset.json';
+import bags from '@/assets/croche-bolsas.webp.asset.json';
 import colorGuide from '@/assets/croche-cores.png.asset.json';
 import { CHECKOUT_LINKS } from './checkout-links';
 
@@ -47,7 +47,7 @@ export const CROCHET_CONTENT = {
     items: [
       { tag: 'BÔNUS 01', icon: 'livro', image_url: sale.url, title: 'DO CROCHÊ À VENDA', text: 'Um guia prático para quem deseja transformar o aprendizado do crochê em uma oportunidade de comercializar suas próprias peças.' },
       { tag: 'BÔNUS 02', icon: 'calculadora', image_url: pricing.url, title: 'CALCULADORA E GUIA DE PRECIFICAÇÃO', text: 'Um material para ajudar a calcular os custos de produção e entender como definir preços para suas peças artesanais.' },
-      { tag: 'BÔNUS 03', icon: 'livro', image_url: bags.url, title: 'BOLSAS DE CROCHÊ', text: 'Um material com projetos de bolsas de crochê para conhecer modelos e desenvolver novas criações.' },
+      { tag: 'BÔNUS 03', icon: 'livro', image_url: bags.url, title: '301 RECEITAS DE BOLSAS DE CROCHÊ', text: 'Um material com projetos de bolsas de crochê para conhecer modelos e desenvolver novas criações.' },
       { tag: 'BÔNUS 04', icon: 'presente', image_url: colorGuide.url, title: 'GUIA DAS COMBINAÇÕES PERFEITAS DE CORES', text: 'Um guia visual para aprender a combinar cores e criar peças de crochê mais harmoniosas.' },
     ],
     footer_text: 'SEU APRENDIZADO GANHA NOVAS POSSIBILIDADES NO PLANO COMPLETO.',
