@@ -75,6 +75,8 @@ export function FormatToolbar({ accent }: { accent: string }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    // Selecting with the left button only remembers the selection; the menu
+    // opens exclusively from the right-click (contextmenu) handler below.
     function onSelection() {
       const sel = window.getSelection();
       if (!sel || sel.rangeCount === 0) return;
@@ -83,10 +85,6 @@ export function FormatToolbar({ accent }: { accent: string }) {
       if (!el) return;
       activeEl = el;
       savedRange = range.cloneRange();
-      if (!range.collapsed) {
-        const rect = range.getBoundingClientRect();
-        setPos((p) => (p?.menu ? p : { x: rect.left + rect.width / 2, y: rect.top - 8, menu: false }));
-      }
     }
     function onContext(e: MouseEvent) {
       const el = editableOf(e.target as Node);
@@ -103,8 +101,8 @@ export function FormatToolbar({ accent }: { accent: string }) {
     }
     function onDown(e: MouseEvent) {
       if (ref.current?.contains(e.target as Node)) return;
-      if (!editableOf(e.target as Node)) setPos(null);
-      else setPos((p) => (p?.menu ? null : p));
+      // A right-button press is followed by contextmenu, which reopens the menu.
+      setPos(null);
     }
     function onKey(e: KeyboardEvent) {
       if (e.key === "Escape") setPos(null);
@@ -124,9 +122,10 @@ export function FormatToolbar({ accent }: { accent: string }) {
   if (!pos) return null;
 
   const keep = (e: React.MouseEvent) => e.preventDefault();
-  const style = pos.menu
-    ? { left: Math.min(pos.x, window.innerWidth - 300), top: Math.min(pos.y, window.innerHeight - 380) }
-    : { left: Math.max(8, pos.x - 260), top: Math.max(8, pos.y - 96) };
+  const style = {
+    left: Math.max(8, Math.min(pos.x, window.innerWidth - 300)),
+    top: Math.max(8, Math.min(pos.y, window.innerHeight - 380)),
+  };
 
   return (
     <div
