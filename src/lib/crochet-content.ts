@@ -27,6 +27,7 @@ export const CROCHET_CONTENT = {
       { title: 'Para usar', text: 'Escolha um modelo pensando no que você carrega no dia a dia e nas cores que gosta de vestir.', image_url: stitches.url },
       { title: 'Para presentear', text: 'Faça uma bolsa na cor favorita de quem vai receber o presente.', image_url: practice.url },
       { title: 'Para vender', text: 'Escolha modelos que combinem com suas clientes e amplie as opções que você faz por encomenda.', image_url: colors.url },
+      { title: 'Para personalizar', text: 'Escolha uma receita e dê seu toque à bolsa com suas cores favoritas e uma alça do seu jeito.', image_url: '/images/croche-personalizar.webp' },
     ],
     note: 'Imagens ilustrativas. O aprendizado depende da prática e do ritmo de cada pessoa. Agulhas, linhas e peças físicas não estão incluídas.',
   },

@@ -369,7 +369,7 @@ export function QuaisProjetosSection({ content }: { content?: BlockContent | und
           <T c={content} k="text" />
         </p>
       ) : null}
-      <div className="mt-12 grid grid-cols-2 gap-3 @2xl/page:gap-5 @4xl/page:grid-cols-3">
+      <div className={`mt-12 grid grid-cols-2 gap-3 @2xl/page:gap-5 ${cards.length === 4 ? "@4xl/page:grid-cols-4" : "@4xl/page:grid-cols-3"}`}>
         {cards.map((card, i) => {
           const image = itemStr(card, "image_url");
           return (
