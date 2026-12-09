@@ -62,8 +62,8 @@ export const CROCHET_CONTENT = {
     title: 'Escolha como você quer *começar.*',
     subtitle: 'O material principal no Plano Básico ou o material acompanhado dos quatro bônus no Plano Completo.',
     plans: [
-      { name: 'Plano Completo', badge: 'MAIS COMPLETO', description: 'Seu guia de crochê para iniciantes acompanhado de quatro materiais complementares.', image_url: kit.url, price: 'R$ 37,90', price_note: 'no Pix', access_title: 'PRODUTO PRINCIPAL', items: ['301 Receitas de Bolsas de Crochê'], bonus_block_key: 'bonus', bonus_title: '4 BÔNUS EXCLUSIVOS DO PLANO COMPLETO', offer_highlight: 'NO PLANO COMPLETO, VOCÊ LEVA O 301 RECEITAS DE BOLSAS DE CROCHÊ + OS 4 BÔNUS EXCLUSIVOS!', button_text: 'QUERO APRENDER CROCHÊ COM O PLANO COMPLETO', button_url: CHECKOUT_LINKS.complete },
-      { name: 'Plano Básico', badge: '', description: 'O primeiro passo para aprender crochê do zero.', image_url: main.url, price: 'R$ 13,90', price_note: 'no Pix', access_title: 'SEU ACESSO', items: ['301 Receitas de Bolsas de Crochê'], button_text: 'QUERO APRENDER CROCHÊ', button_url: CHECKOUT_LINKS.basic },
+      { name: 'Plano Completo', badge: 'MAIS COMPLETO', description: 'Seu guia de crochê para iniciantes acompanhado de quatro materiais complementares.', image_url: kit.url, price: 'R$ 37,90', price_note: 'no Pix', access_title: 'PRODUTO PRINCIPAL', items: ['301 Receitas de Bolsas de Crochê'], bonus_block_key: 'bonus', bonus_title: '4 BÔNUS EXCLUSIVOS DO PLANO COMPLETO', offer_highlight: 'NO PLANO COMPLETO, VOCÊ LEVA O 301 RECEITAS DE BOLSAS DE CROCHÊ + OS 4 BÔNUS EXCLUSIVOS!', button_text: 'QUERO MINHAS 301 RECEITAS', button_url: CHECKOUT_LINKS.complete },
+      { name: 'Plano Básico', badge: '', description: 'O primeiro passo para aprender crochê do zero.', image_url: main.url, price: 'R$ 13,90', price_note: 'no Pix', access_title: 'SEU ACESSO', items: ['301 Receitas de Bolsas de Crochê'], button_text: 'QUERO MINHAS 301 RECEITAS', button_url: CHECKOUT_LINKS.basic },
     ],
   },
   sobre_criador: {
