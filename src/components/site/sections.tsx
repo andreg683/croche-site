@@ -639,7 +639,7 @@ function FeaturedPlan({ plan }: { plan: Record<string, Json> }) {
                 <Check className="mt-0.5 h-4 w-4 shrink-0 text-ve-blue-light" aria-hidden />
                 <div className="min-w-0">
                   <h5 className="text-sm font-semibold uppercase leading-relaxed text-ve-title"><T c={bonus} k="tag" /> — <T c={bonus} k="title" /></h5>
-                  <p className="mt-1 text-xs leading-relaxed text-ve-text"><T c={bonus} k="text" /></p>
+                  <p className="mt-1 text-xs leading-relaxed text-ve-text"><T c={bonus} k={itemStr(bonus, "plan_text") ? "plan_text" : "text"} /></p>
                 </div>
               </li>
             ))}
@@ -1116,7 +1116,7 @@ const EXIT_POPUP_ITEMS = [
   "301 Receitas de Bolsas de Crochê — Material principal.",
   "Bônus: Do Crochê à Venda.",
   "Bônus: Calculadora e Guia de Precificação.",
-  "Bônus: Bolsas de Crochê.",
+  "Bônus: Guia de Fotos de Divulgação — aprenda a fotografar suas bolsas + 100 fotos prontas para divulgar.",
   "Bônus: Guia das Combinações Perfeitas de Cores.",
 ];
 

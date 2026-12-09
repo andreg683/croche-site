@@ -3,10 +3,6 @@ import kit from '@/assets/croche-kit.webp.asset.json';
 import stitches from '@/assets/croche-pontos.webp.asset.json';
 import practice from '@/assets/croche-pratica.webp.asset.json';
 import colors from '@/assets/croche-combinacoes.webp.asset.json';
-import sale from '@/assets/croche-venda.png.asset.json';
-import pricing from '@/assets/croche-preco.png.asset.json';
-import bags from '@/assets/croche-bolsas.webp.asset.json';
-import colorGuide from '@/assets/croche-cores.png.asset.json';
 import { CHECKOUT_LINKS } from './checkout-links';
 
 export const CROCHET_CONTENT = {
@@ -45,10 +41,10 @@ export const CROCHET_CONTENT = {
     title: 'SEUS BÔNUS *ESTÃO AQUI!*',
     subtitle: 'No Plano Completo, você recebe o material principal e estes quatro materiais complementares para explorar novas possibilidades no crochê.',
     items: [
-      { tag: 'BÔNUS 01', icon: 'livro', image_url: sale.url, title: 'DO CROCHÊ À VENDA', text: 'Um guia prático para quem deseja transformar o aprendizado do crochê em uma oportunidade de comercializar suas próprias peças.' },
-      { tag: 'BÔNUS 02', icon: 'calculadora', image_url: pricing.url, title: 'CALCULADORA E GUIA DE PRECIFICAÇÃO', text: 'Um material para ajudar a calcular os custos de produção e entender como definir preços para suas peças artesanais.' },
-      { tag: 'BÔNUS 03', icon: 'livro', image_url: bags.url, title: 'BOLSAS DE CROCHÊ', text: 'Um material com projetos de bolsas de crochê para conhecer modelos e desenvolver novas criações.' },
-      { tag: 'BÔNUS 04', icon: 'presente', image_url: colorGuide.url, title: 'GUIA DAS COMBINAÇÕES PERFEITAS DE CORES', text: 'Um guia visual para aprender a combinar cores e criar peças de crochê mais harmoniosas.' },
+      { tag: 'BÔNUS 01', icon: 'livro', image_url: '/images/bonus-01.webp', title: 'DO CROCHÊ À VENDA', text: 'Um guia prático para quem deseja transformar o aprendizado do crochê em uma oportunidade de comercializar suas próprias peças.' },
+      { tag: 'BÔNUS 02', icon: 'calculadora', image_url: '/images/bonus-02.webp', title: 'CALCULADORA E GUIA DE PRECIFICAÇÃO', text: 'Um material para ajudar a calcular os custos de produção e entender como definir preços para suas peças artesanais.' },
+      { tag: 'BÔNUS 03', icon: 'livro', image_url: '/images/bonus-03.webp', title: 'GUIA DE FOTOS DE DIVULGAÇÃO', text: 'Aprenda a fotografar suas bolsas de crochê, da escolha da luz e do fundo ao melhor ângulo para mostrar os detalhes de cada peça. Você também recebe 100 fotos prontas para usar nas suas divulgações.', plan_text: 'Aprenda a fotografar suas bolsas + 100 fotos prontas para divulgar.' },
+      { tag: 'BÔNUS 04', icon: 'presente', image_url: '/images/bonus-04.webp', title: 'GUIA DAS COMBINAÇÕES PERFEITAS DE CORES', text: 'Um guia visual para aprender a combinar cores e criar peças de crochê mais harmoniosas.' },
     ],
     footer_text: 'SEU APRENDIZADO GANHA NOVAS POSSIBILIDADES NO PLANO COMPLETO.',
     footer_description: 'O 301 Receitas de Bolsas de Crochê e os quatro bônus, reunidos em um acesso digital.',
