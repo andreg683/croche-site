@@ -8,7 +8,7 @@ import { CHECKOUT_LINKS } from './checkout-links';
 export const CROCHET_CONTENT = {
   hero: {
     logo_text: '301 Receitas de Bolsas de Crochê',
-    headline: 'Transforme Fios em uma Fonte de Renda: Aprenda a Criar Peças Lindas de Crochê para *Faturar até R$ 5 Mil por Mês* Trabalhando de Casa',
+    headline: 'Tenha acesso a mais de *301 receitas* diferentes de *bolsas de crochê* para fazer sua primeira bolsa, oferecer novos modelos às suas clientes e trabalhar de casa para faturar *até R$ 5 mil por mês*.',
     subheadline: 'Escolha sua próxima bolsa entre as 301 Receitas de Bolsas de Crochê. Encontre um modelo para usar, presentear ou fazer por encomenda e acompanhe a receita enquanto tece.',
     highlights: ['301 receitas','Bolsas de crochê','Material digital'],
     image_url: '/images/croche-hero.webp',
