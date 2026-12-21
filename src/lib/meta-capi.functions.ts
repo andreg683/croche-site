@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { getRequest } from "@tanstack/react-start/server";
 
-const PIXEL_ID = "1596632978909824";
+const PIXEL_ID = "1205648081987613";
 
 type CapiInput = {
   event_name: string;
