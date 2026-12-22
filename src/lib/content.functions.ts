@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 import { DEFAULT_CONTENT, type BlockContent } from "@/lib/blocks";
+import { applyPriceUpdates } from "@/lib/price-updates";
 
 export const getAllBlocks = createServerFn({ method: "GET" }).handler(async () => {
   const key = (process.env["SUPABASE_PUBLISHABLE_KEY"] || import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"])!;
@@ -32,5 +33,6 @@ export const getAllBlocks = createServerFn({ method: "GET" }).handler(async () =
       blocks[row.block_key] = { ...(blocks[row.block_key] ?? {}), ...content };
     }
   }
+  if (blocks["planos"]) blocks["planos"] = applyPriceUpdates(blocks["planos"]);
   return blocks;
 });

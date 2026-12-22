@@ -118,7 +118,7 @@ function useFeaturedPlan(): Record<string, Json> | undefined {
   return plans.find((p) => itemStr(p, "badge").trim()) ?? plans[0];
 }
 
-/** The plan without a badge — the basic option (R$ 13,90). */
+/** The plan without a badge — the basic option (R$ 12,90). */
 function useBasicPlan(): Record<string, Json> | undefined {
   const blocks = useContext(PageBlocksCtx);
   const plans = arr(blocks["planos"], "plans");
@@ -1126,14 +1126,14 @@ const EXIT_POPUP_ITEMS = [
   "Bônus: Guia das Combinações Perfeitas de Cores.",
 ];
 
-const EXIT_POPUP_PRICE = "27,90";
+const EXIT_POPUP_PRICE = "14,90";
 const EXIT_POPUP_CHECKOUT_URL = "https://pay.cakto.com.br/g9spjfy";
 
 export function ExitIntentPopup() {
   const [open, setOpen] = useState(false);
   const basic = useBasicPlan();
 
-  // Opens only when the visitor clicks the basic-plan (R$ 13,90) button.
+  // Opens only when the visitor clicks the basic-plan (R$ 12,90) button.
   useEffect(() => {
     const onOpen = () => setOpen(true);
     window.addEventListener(EXIT_OFFER_EVENT, onOpen);
@@ -1193,7 +1193,7 @@ export function ExitIntentPopup() {
         <button
           type="button"
           onClick={() => {
-            trackInitiateCheckout("Plano Completo (pop-up)", 27.9);
+            trackInitiateCheckout("Plano Completo (pop-up)", 14.9);
             window.location.href = appendUtmToUrl(EXIT_POPUP_CHECKOUT_URL);
           }}
           className="mt-6 w-full rounded-xl bg-ve-bg px-5 py-4 text-sm font-extrabold text-white shadow-lg transition duration-200 hover:-translate-y-0.5 hover:bg-ve-bg-2 hover:shadow-xl sm:text-base"
@@ -1208,7 +1208,7 @@ export function ExitIntentPopup() {
           }}
           className="mt-4 text-xs text-ve-bg/70 underline underline-offset-2 transition hover:text-ve-bg"
         >
-          Não, prefiro continuar com o plano básico por R$ 13,90.
+          Não, prefiro continuar com o plano básico por R$ 12,90.
         </button>
       </div>
     </div>
