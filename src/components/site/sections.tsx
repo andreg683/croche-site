@@ -244,6 +244,12 @@ function GlowBlobs() { return null; }
 /* 1. Hero                                                             */
 /* ------------------------------------------------------------------ */
 
+/** Versões menores da foto do topo para telas de celular; no computador usa a original. */
+const HERO_RESPONSIVE = {
+  srcSet: "/images/croche-hero-828.webp 828w, /images/croche-hero-1200.webp 1200w, /images/croche-hero.webp 1536w",
+  sizes: "(max-width: 800px) 100vw, 1536px",
+};
+
 export function HeroSection({ content }: { content?: BlockContent | undefined }) {
   const image = str(content, "image_url");
   const highlights = list(content, "highlights");
@@ -253,7 +259,7 @@ export function HeroSection({ content }: { content?: BlockContent | undefined })
         <span className="text-xs font-semibold uppercase text-ve-blue-light">CROCHÊ · APRENDIZADO · CRIAÇÃO</span>
         <span className="hidden items-center gap-2 text-xs text-ve-muted @xl/page:inline-flex"><Lock className="h-3 w-3" /> Material digital</span>
       </div>
-      {image ? <img src={image} alt="Senhora sorridente fazendo crochê em uma mesa de madeira" width={1536} height={1024} fetchPriority="high" loading="eager" decoding="async" className="perfume-hero-photo" /> : null}
+      {image ? <img {...(image === "/images/croche-hero.webp" ? HERO_RESPONSIVE : {})} src={image} alt="Senhora sorridente fazendo crochê em uma mesa de madeira" width={1536} height={1024} fetchPriority="high" loading="eager" decoding="async" className="perfume-hero-photo" /> : null}
       <div className="relative z-10 mx-auto max-w-6xl px-5 pb-14 pt-10 @4xl/page:pb-20 @4xl/page:pt-20">
         <div className="perfume-hero-copy">
           <p className="mb-5 text-xs font-bold uppercase text-ve-blue-light">UM NOVO COMEÇO, PONTO A PONTO</p>
