@@ -1,4 +1,5 @@
 import { createPortal } from "react-dom";
+import useEmblaCarousel from "embla-carousel-react";
 import {
   createContext,
   useCallback,
@@ -16,6 +17,8 @@ import {
   CalendarDays,
   Check,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Gift,
   Info,
   Lightbulb,
@@ -1010,65 +1013,139 @@ export function FooterSection({ content }: { content?: BlockContent | undefined 
 /* Hidden by default: Resultados, Compre agora                         */
 /* ------------------------------------------------------------------ */
 
+const TESTIMONIAL_INTERVAL_MS = 2000;
+/** Espera depois que a pessoa usa as setas, as bolinhas ou arrasta. */
+const TESTIMONIAL_HOLD_MS = 6000;
+
 export function ResultadosSection({ content }: { content?: BlockContent | undefined }) {
-  const slides = arr(content, "slides");
+  // Slides ainda sem foto nem texto não aparecem; sem nenhum pronto, a seção some.
+  const slides = arr(content, "slides").filter(
+    (s) => itemStr(s, "image_url") || (Array.isArray(s["messages"]) && s["messages"].length > 0),
+  );
+  const [viewportRef, embla] = useEmblaCarousel({ loop: true, align: "center", duration: 45 });
   const [active, setActive] = useState(0);
-  const timer = useRef<ReturnType<typeof setInterval> | undefined>(undefined);
-  const restart = useCallback(() => {
-    if (timer.current) clearInterval(timer.current);
-    if (slides.length <= 1) return;
-    timer.current = setInterval(() => setActive((p) => (p + 1) % slides.length), 4000);
-  }, [slides.length]);
+  const [hovered, setHovered] = useState(false);
+  const [held, setHeld] = useState(false);
+  const holdTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const hold = useCallback(() => {
+    clearTimeout(holdTimer.current);
+    setHeld(true);
+    holdTimer.current = setTimeout(() => setHeld(false), TESTIMONIAL_HOLD_MS);
+  }, []);
+  useEffect(() => () => clearTimeout(holdTimer.current), []);
+  const paused = hovered || held;
+
   useEffect(() => {
-    restart();
+    if (!embla) return;
+    const onSelect = () => setActive(embla.selectedScrollSnap());
+    onSelect();
+    embla.on("select", onSelect).on("reInit", onSelect).on("pointerDown", hold);
     return () => {
-      if (timer.current) clearInterval(timer.current);
+      embla.off("select", onSelect).off("reInit", onSelect).off("pointerDown", hold);
     };
-  }, [restart]);
-  if (!slides.length && !str(content, "title")) return null;
-  const slide = slides[active];
-  const messages = Array.isArray(slide?.["messages"])
-    ? (slide["messages"] as Record<string, Json>[])
-    : [];
+  }, [embla, hold]);
+
+  // Passa sozinho; para com o mouse em cima e espera um pouco depois que a pessoa mexe.
+  useEffect(() => {
+    if (!embla || paused || slides.length < 2) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = setTimeout(() => embla.scrollNext(), TESTIMONIAL_INTERVAL_MS);
+    return () => clearTimeout(id);
+  }, [embla, paused, active, slides.length]);
+
+  if (!slides.length) return null;
+  const arrow =
+    "absolute top-1/2 z-10 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-ve-blue text-ve-button-text shadow-lg transition hover:brightness-110";
   return (
-    <Shell tone="alt">
+    <Shell tone="alt" className="overflow-hidden">
       <Title c={content} k="title" />
-      {slide ? (
-        <div className="ve-card mx-auto mt-8 max-w-md rounded-lg p-3">
-          {itemStr(slide, "image_url") ? (
-            <img
-              src={itemStr(slide, "image_url")}
-              alt="Print de conversa"
-              loading="lazy"
-              className="w-full rounded-xl"
-            />
-          ) : null}
-          <div className="mt-3 space-y-2">
-            {messages.map((m, mi) => (
-              <div key={mi} className="rounded-xl bg-ve-bg px-3 py-2 text-sm text-ve-text">
-                <p>
-                  <T c={m} k="text" />
-                </p>
-                <p className="mt-1 text-right text-[11px] text-ve-muted">
-                  <T c={m} k="time" />
-                </p>
-              </div>
-            ))}
+      <div
+        className="relative mx-auto mt-10 max-w-4xl"
+        role="region"
+        aria-roledescription="carrossel"
+        aria-label="Depoimentos"
+        onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(true)}
+        onPointerLeave={() => setHovered(false)}
+      >
+        <div ref={viewportRef} className="overflow-hidden">
+          <div className="flex touch-pan-y items-center">
+            {slides.map((slide, i) => {
+              const messages = Array.isArray(slide["messages"])
+                ? (slide["messages"] as Record<string, Json>[])
+                : [];
+              return (
+                <div
+                  key={i}
+                  className={`min-w-0 shrink-0 grow-0 basis-[68%] px-2 transition-opacity duration-500 @2xl/page:basis-1/3 @2xl/page:px-3 ${i === active ? "opacity-100" : "opacity-60"}`}
+                >
+                  {itemStr(slide, "image_url") ? (
+                    <img
+                      src={itemStr(slide, "image_url")}
+                      alt={`Depoimento ${i + 1}`}
+                      loading="lazy"
+                      draggable={false}
+                      className="mx-auto h-[360px] w-full rounded-xl object-contain"
+                    />
+                  ) : null}
+                  {messages.length ? (
+                    <div className="mt-3 space-y-2">
+                      {messages.map((m, mi) => (
+                        <div key={mi} className="rounded-xl bg-ve-bg px-3 py-2 text-sm text-ve-text">
+                          <p>
+                            <T c={m} k="text" />
+                          </p>
+                          <p className="mt-1 text-right text-[11px] text-ve-muted">
+                            <T c={m} k="time" />
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  ) : null}
+                </div>
+              );
+            })}
           </div>
         </div>
-      ) : null}
+        {slides.length > 1 ? (
+          <>
+            <button
+              type="button"
+              aria-label="Depoimento anterior"
+              onClick={() => {
+                hold();
+                embla?.scrollPrev();
+              }}
+              className={`${arrow} left-0`}
+            >
+              <ChevronLeft className="h-6 w-6" aria-hidden />
+            </button>
+            <button
+              type="button"
+              aria-label="Próximo depoimento"
+              onClick={() => {
+                hold();
+                embla?.scrollNext();
+              }}
+              className={`${arrow} right-0`}
+            >
+              <ChevronRight className="h-6 w-6" aria-hidden />
+            </button>
+          </>
+        ) : null}
+      </div>
       {slides.length > 1 ? (
-        <div className="mt-4 flex justify-center gap-2">
+        <div className="mt-6 flex justify-center gap-2">
           {slides.map((_, i) => (
             <button
               key={i}
               type="button"
-              aria-label={`Ver item ${i + 1}`}
+              aria-label={`Ver depoimento ${i + 1}`}
+              aria-current={i === active}
               onClick={() => {
-                setActive(i);
-                restart();
+                hold();
+                embla?.scrollTo(i);
               }}
-              className={`h-2.5 w-2.5 rounded-full ${i === active ? "bg-ve-blue" : "bg-ve-border"}`}
+              className={`h-2.5 rounded-full transition-all ${i === active ? "w-6 bg-ve-blue" : "w-2.5 bg-ve-border"}`}
             />
           ))}
         </div>
