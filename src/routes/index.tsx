@@ -12,13 +12,12 @@ import { getPageLayout } from "@/lib/layout.functions";
 import type { BlockContent } from "@/lib/blocks";
 import { ThemeStyle } from "@/components/site/ThemeStyle";
 import type { ThemeConfig } from "@/lib/theme";
-import shareImage from "@/assets/croche-hero.webp.asset.json";
 
 const PAGE_URL = "https://croche-site.vercel.app/";
 const PAGE_TITLE = "301 Receitas de Bolsas de Crochê";
 const PAGE_DESCRIPTION =
-  "Um guia visual e passo a passo para aprender crochê desde os pontos básicos, desenvolver suas habilidades e criar peças artesanais.";
-const SHARE_IMAGE_URL = new URL(shareImage.url, PAGE_URL).href;
+  "301 receitas de bolsas de crochê, com medidas, montagem e acabamento, para usar, presentear ou vender.";
+const SHARE_IMAGE_URL = new URL("/images/bolsas-share.webp", PAGE_URL).href;
 
 const blocksQuery = queryOptions({
   queryKey: ["content-blocks"],
@@ -46,11 +45,11 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       { property: "og:url", content: PAGE_URL },
       { property: "og:image", content: SHARE_IMAGE_URL },
-      { property: "og:image:width", content: "1536" },
-      { property: "og:image:height", content: "1024" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
       {
         property: "og:image:alt",
-        content: "301 Receitas de Bolsas de Crochê — capa ilustrativa do material com agulha e novelos",
+        content: "Bolsas de crochê prontas — imagem ilustrativa",
       },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: PAGE_TITLE },

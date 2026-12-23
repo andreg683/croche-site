@@ -9,6 +9,9 @@ export interface LayoutRow {
   enabled: boolean;
 }
 
+/** Seções novas ainda sem posição salva no banco: entram entre as já existentes. */
+const UNSAVED_POSITION: Record<string, number> = { modelos: 1.5, por_dentro: 4.5 };
+
 function defaultLayout(): LayoutRow[] {
   return BLOCK_KEYS.map((key, index) => ({
     block_key: key,
@@ -49,7 +52,7 @@ export const getPageLayout = createServerFn({ method: "GET" }).handler(async () 
     return {
       block_key: fallback.block_key,
       display_order:
-        typeof row?.display_order === "number" ? row.display_order : fallback.display_order,
+        typeof row?.display_order === "number" ? row.display_order : (UNSAVED_POSITION[fallback.block_key] ?? fallback.display_order),
       enabled: row ? row.enabled !== false : fallback.enabled,
     };
   });

@@ -49,6 +49,20 @@ export const BLOCKS: BlockDef[] = [
     ],
   },
   {
+    key: "modelos",
+    label: "Modelos da coleção",
+    fields: [
+      ta("title", "Título"),
+      ta("text", "Texto"),
+      list("cards", "Modelos", "Modelo", [
+        img("image_url", "Imagem"),
+        t("title", "Nome do modelo"),
+        t("text", "Detalhe"),
+      ]),
+      ta("note", "Observação"),
+    ],
+  },
+  {
     key: "para_quem",
     label: "Identificação (o problema)",
     fields: [
@@ -80,6 +94,15 @@ export const BLOCKS: BlockDef[] = [
         ta("text", "Descrição"),
       ]),
       ta("note", "Observação"),
+    ],
+  },
+  {
+    key: "por_dentro",
+    label: "Por dentro do material",
+    fields: [
+      ta("title", "Título"),
+      ta("text", "Texto"),
+      list("pages", "Páginas", "Página", [img("image_url", "Imagem"), t("title", "Legenda")]),
     ],
   },
   {
@@ -123,6 +146,7 @@ export const BLOCKS: BlockDef[] = [
         t("badge", "Selo (plano em destaque)"),
         t("name", "Nome do plano"),
         ta("description", "Descrição curta"),
+        t("old_price", "Preço anterior (riscado, opcional)"),
         t("price", "Preço"),
         t("price_note", "Detalhe do preço"),
         t("access_title", "Título da lista de acesso"),
@@ -200,7 +224,7 @@ export const BLOCKS: BlockDef[] = [
 ];
 
 /** Blocks hidden from the page by default (can be turned on in "Ordem"). */
-export const HIDDEN_BY_DEFAULT = ["resultados", "compre_agora"];
+export const HIDDEN_BY_DEFAULT = ["resultados", "compre_agora", "modelos"];
 
 export const BLOCK_KEYS = BLOCKS.map((b) => b.key);
 

@@ -246,7 +246,7 @@ function GlowBlobs() { return null; }
 
 /** Versões menores da foto do topo para telas de celular; no computador usa a original. */
 const HERO_RESPONSIVE = {
-  srcSet: "/images/croche-hero-828.webp 828w, /images/croche-hero-1200.webp 1200w, /images/croche-hero.webp 1536w",
+  srcSet: "/images/bolsas-hero-828.webp 828w, /images/bolsas-hero-1200.webp 1200w, /images/bolsas-hero.webp 1536w",
   sizes: "(max-width: 800px) 100vw, 1536px",
 };
 
@@ -256,13 +256,13 @@ export function HeroSection({ content }: { content?: BlockContent | undefined })
   return (
     <section className="perfume-hero relative overflow-hidden bg-ve-bg">
       <div className="relative z-10 mx-auto flex max-w-6xl items-center justify-between border-b border-ve-border/50 px-5 py-6">
-        <span className="text-xs font-semibold uppercase text-ve-blue-light">CROCHÊ · APRENDIZADO · CRIAÇÃO</span>
+        <span className="text-xs font-semibold uppercase text-ve-blue-light">301 RECEITAS DE BOLSAS DE CROCHÊ</span>
         <span className="hidden items-center gap-2 text-xs text-ve-muted @xl/page:inline-flex"><Lock className="h-3 w-3" /> Material digital</span>
       </div>
-      {image ? <img {...(image === "/images/croche-hero.webp" ? HERO_RESPONSIVE : {})} src={image} alt="Senhora sorridente fazendo crochê em uma mesa de madeira" width={1536} height={1024} fetchPriority="high" loading="eager" decoding="async" className="perfume-hero-photo" /> : null}
+      {image ? <img {...(image === "/images/bolsas-hero.webp" ? HERO_RESPONSIVE : {})} src={image} alt="Quatro bolsas de crochê prontas sobre uma mesa de madeira" width={1536} height={1024} fetchPriority="high" loading="eager" decoding="async" className="perfume-hero-photo" /> : null}
       <div className="relative z-10 mx-auto max-w-6xl px-5 pb-14 pt-10 @4xl/page:pb-20 @4xl/page:pt-20">
         <div className="perfume-hero-copy">
-          <p className="mb-5 text-xs font-bold uppercase text-ve-blue-light">UM NOVO COMEÇO, PONTO A PONTO</p>
+          <p className="mb-5 text-xs font-bold uppercase text-ve-blue-light">COLEÇÃO DIGITAL DE RECEITAS</p>
           <h1 className="perfume-hero-title ve-hero-title text-ve-title"><T c={content} k="headline" /></h1>
           <p className="perfume-hero-subtitle mt-6 text-ve-text"><T c={content} k="subheadline" /></p>
           <div className="mt-8"><CtaButton label={<T c={content} k="cta_label" />} onClick={scrollToPlanos} /></div>
@@ -419,6 +419,84 @@ export function QuaisProjetosSection({ content }: { content?: BlockContent | und
 }
 
 /* ------------------------------------------------------------------ */
+/* Modelos da coleção e páginas do material                            */
+/* ------------------------------------------------------------------ */
+
+export function ModelosSection({ content }: { content?: BlockContent | undefined }) {
+  return (
+    <Shell>
+      <Title c={content} k="title" />
+      <p className="ve-reveal mx-auto mt-5 max-w-2xl text-center text-lg text-ve-text">
+        <T c={content} k="text" />
+      </p>
+      <div className="mt-12 grid grid-cols-2 gap-3 @2xl/page:grid-cols-3 @2xl/page:gap-5 @4xl/page:grid-cols-5">
+        {arr(content, "cards").map((card, i) => (
+          <article key={i} className="ve-card ve-reveal overflow-hidden rounded-lg">
+            <img
+              src={itemStr(card, "image_url")}
+              alt={plainText(itemStr(card, "title"))}
+              loading="lazy"
+              width={600}
+              height={600}
+              className="aspect-square w-full bg-ve-bg object-cover"
+            />
+            <div className="p-3 @2xl/page:p-4">
+              <h3 className="text-sm font-extrabold leading-snug text-ve-title @2xl/page:text-base">
+                <T c={card} k="title" />
+              </h3>
+              <p className="mt-1 text-xs text-ve-muted">
+                <T c={card} k="text" />
+              </p>
+            </div>
+          </article>
+        ))}
+      </div>
+      {str(content, "note") ? (
+        <p className="ve-reveal mx-auto mt-8 flex max-w-3xl items-start gap-2.5 text-sm leading-relaxed text-ve-muted">
+          <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+          <T c={content} k="note" />
+        </p>
+      ) : null}
+    </Shell>
+  );
+}
+
+export function PorDentroSection({ content }: { content?: BlockContent | undefined }) {
+  return (
+    <Shell tone="alt">
+      <Title c={content} k="title" />
+      <p className="ve-reveal mx-auto mt-5 max-w-2xl text-center text-lg text-ve-text">
+        <T c={content} k="text" />
+      </p>
+      <div className="mt-12 grid grid-cols-2 gap-3 @2xl/page:gap-5 @4xl/page:grid-cols-4">
+        {arr(content, "pages").map((page, i) => (
+          <figure key={i} className="ve-reveal">
+            <button
+              type="button"
+              className="block w-full cursor-zoom-in"
+              aria-label={`Ampliar: ${plainText(itemStr(page, "title"))}`}
+              onClick={() => window.open(itemStr(page, "image_url"), "_blank", "noopener")}
+            >
+              <img
+                src={itemStr(page, "image_url")}
+                alt={`Página do material: ${plainText(itemStr(page, "title"))}`}
+                loading="lazy"
+                width={900}
+                height={1260}
+                className="h-auto w-full rounded-lg border border-ve-border shadow-xl"
+              />
+            </button>
+            <figcaption className="mt-3 text-center text-xs font-semibold text-ve-text">
+              <T c={page} k="title" />
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </Shell>
+  );
+}
+
+/* ------------------------------------------------------------------ */
 /* 5. Kit completo (bonus)                                             */
 /* ------------------------------------------------------------------ */
 
@@ -568,6 +646,16 @@ export function OQueMudaSection({ content }: { content?: BlockContent | undefine
 /* 7. Oferta (planos)                                                  */
 /* ------------------------------------------------------------------ */
 
+/** Preço cobrado antes, riscado, como comparação com o preço atual. */
+function OldPrice({ plan }: { plan: Record<string, Json> }) {
+  if (!itemStr(plan, "old_price")) return null;
+  return (
+    <span className="mt-1 block text-base font-semibold text-ve-muted">
+      De <s><T c={plan} k="old_price" /></s> por
+    </span>
+  );
+}
+
 function PlanItems({ items, strong }: { items: Json[]; strong: boolean }) {
   return (
     <ul className="space-y-2.5">
@@ -619,6 +707,7 @@ function FeaturedPlan({ plan }: { plan: Record<string, Json> }) {
             />
           ) : null}
           <div className="mt-6 rounded-lg border border-ve-border bg-ve-bg/70 p-5 text-center">
+            <OldPrice plan={plan} />
             <p className="ve-glow-text text-5xl font-extrabold tracking-tight @2xl/page:text-6xl">
               <T c={plan} k="price" />
             </p>
@@ -687,6 +776,7 @@ function BasicPlan({ plan }: { plan: Record<string, Json> }) {
           ) : null}
         </div>
         <p className="@md/page:text-right">
+          <OldPrice plan={plan} />
           <span className="block text-3xl font-extrabold text-ve-title">
             <T c={plan} k="price" />
           </span>
@@ -863,6 +953,7 @@ export function FechamentoSection({ content }: { content?: BlockContent | undefi
           <p className="text-xs font-extrabold uppercase tracking-widest text-ve-blue-light">
             <T c={plan} k="name" />
           </p>
+          <OldPrice plan={plan} />
           <p className="ve-glow-text mt-2 text-5xl font-extrabold tracking-tight">
             <T c={plan} k="price" />
           </p>
@@ -1101,6 +1192,8 @@ export const SECTION_COMPONENTS: Record<
   hero: HeroSection,
   para_quem: ParaQuemSection,
   solucao: SolucaoSection,
+  modelos: ModelosSection,
+  por_dentro: PorDentroSection,
   quais_projetos: QuaisProjetosSection,
   bonus: BonusSection,
   o_que_muda: OQueMudaSection,
@@ -1180,7 +1273,7 @@ export function ExitIntentPopup() {
         </p>
         <p className="mt-2 text-4xl font-extrabold text-ve-blue sm:text-5xl">R$ {EXIT_POPUP_PRICE}</p>
         <p className="mt-3 text-sm text-ve-bg/80">
-          Aprenda crochê do zero e aproveite todos os materiais extras para desenvolver suas habilidades.
+          Receba as 301 receitas e os quatro bônus para criar, divulgar e vender suas bolsas.
         </p>
         <ul className="mt-5 space-y-2 rounded-xl bg-white/60 p-4 text-left">
           {EXIT_POPUP_ITEMS.map((item) => (
