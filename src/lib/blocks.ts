@@ -224,7 +224,7 @@ export const BLOCKS: BlockDef[] = [
 ];
 
 /** Blocks hidden from the page by default (can be turned on in "Ordem"). */
-export const HIDDEN_BY_DEFAULT = ["resultados", "compre_agora", "modelos"];
+export const HIDDEN_BY_DEFAULT = ["resultados", "compre_agora"];
 
 export const BLOCK_KEYS = BLOCKS.map((b) => b.key);
 
