@@ -53,7 +53,6 @@ const TEXT_UPDATES: Record<string, [string, string][]> = {
     ],
   ],
   garantia: [
-    ["Pagamento pela Kiwify", "Pagamento pela Cakto"],
     ["QUERO APRENDER CROCHÊ", "QUERO MINHAS 301 RECEITAS"],
   ],
   fechamento: [
@@ -86,6 +85,10 @@ function replaceTexts(value: Json, map: Map<string, string>): Json {
 function updatePlan(plan: Json): Json {
   if (!plan || typeof plan !== "object" || Array.isArray(plan)) return plan;
   const next = { ...plan };
+  // O mockup salvo mostra um quinto bônus que não faz parte da oferta: volta o de quatro.
+  if (String(next["image_url"] ?? "").endsWith("mockup-5-bonus.png")) {
+    next["image_url"] = "/images/croche-kit.webp";
+  }
   const price = typeof next["price"] === "string" ? next["price"].trim() : "";
   const newPrice = PRICE_UPDATES[price];
   if (newPrice) {

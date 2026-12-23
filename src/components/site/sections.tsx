@@ -754,7 +754,7 @@ function FeaturedPlan({ plan }: { plan: Record<string, Json> }) {
               full
             />
             <p className="mt-3 flex items-center justify-center gap-2 text-xs text-ve-muted">
-              <ShieldCheck className="h-4 w-4" aria-hidden /> Pagamento pela Cakto · Acesso por
+              <ShieldCheck className="h-4 w-4" aria-hidden /> Pagamento pela Kiwify · Acesso por
               e-mail
             </p>
           </div>
@@ -1297,7 +1297,7 @@ const EXIT_POPUP_ITEMS = [
 ];
 
 const EXIT_POPUP_PRICE = "14,90";
-const EXIT_POPUP_CHECKOUT_URL = "https://pay.cakto.com.br/g9spjfy";
+const EXIT_POPUP_CHECKOUT_URL = "https://pay.kiwify.com.br/vHfvRxb";
 
 export function ExitIntentPopup() {
   const [open, setOpen] = useState(false);
