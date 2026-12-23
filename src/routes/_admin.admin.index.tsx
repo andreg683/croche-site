@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { BLOCKS } from "@/lib/blocks";
+import { BLOCKS, EXTRA_BLOCKS } from "@/lib/blocks";
 
 export const Route = createFileRoute("/_admin/admin/")({
   head: () => ({ meta: [
@@ -31,6 +31,17 @@ function AdminHome() {
             className="rounded-lg border border-border bg-card p-4 transition-colors hover:bg-accent"
           >
             <span className="text-xs text-muted-foreground">Bloco {index + 1}</span>
+            <p className="font-semibold text-foreground">{block.label}</p>
+          </Link>
+        ))}
+        {EXTRA_BLOCKS.map((block) => (
+          <Link
+            key={block.key}
+            to="/admin/blocos/$blockKey"
+            params={{ blockKey: block.key }}
+            className="rounded-lg border border-border bg-card p-4 transition-colors hover:bg-accent"
+          >
+            <span className="text-xs text-muted-foreground">Extra</span>
             <p className="font-semibold text-foreground">{block.label}</p>
           </Link>
         ))}

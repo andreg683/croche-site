@@ -228,8 +228,29 @@ export const HIDDEN_BY_DEFAULT = ["resultados", "compre_agora"];
 
 export const BLOCK_KEYS = BLOCKS.map((b) => b.key);
 
+export const POPUP_KEY = "popup";
+
+/** Conteúdo editável que não é uma seção da página (fora de "Ordem e Visibilidade"). */
+export const EXTRA_BLOCKS: BlockDef[] = [
+  {
+    key: POPUP_KEY,
+    label: "Pop-up (oferta ao clicar no Plano Básico)",
+    fields: [
+      t("badge", "Selo do topo"),
+      ta("title", "Título"),
+      ta("text", "Texto antes do preço"),
+      t("price", "Preço (ex.: R$ 14,90)"),
+      ta("description", "Texto depois do preço"),
+      sl("items", "O que está incluído"),
+      t("button_text", "Texto do botão ({preco} vira o preço acima)"),
+      t("button_url", "Link do botão (checkout)"),
+      ta("decline_text", "Texto para recusar ({preco_basico} vira o preço do Plano Básico)"),
+    ],
+  },
+];
+
 export function getBlockDef(key: string): BlockDef | undefined {
-  return BLOCKS.find((b) => b.key === key);
+  return [...BLOCKS, ...EXTRA_BLOCKS].find((b) => b.key === key);
 }
 
 export type Json = string | number | boolean | null | Json[] | { [key: string]: Json };
@@ -249,7 +270,7 @@ export const NOTIFICACOES_KEY = "notificacoes";
 export const CUSTOM_SCRIPTS_KEY = "custom_scripts";
 
 export const THEME_KEY = "theme";
-export const EDITABLE_KEYS = [...BLOCK_KEYS, NOTIFICACOES_KEY, CUSTOM_SCRIPTS_KEY, THEME_KEY];
+export const EDITABLE_KEYS = [...BLOCK_KEYS, POPUP_KEY, NOTIFICACOES_KEY, CUSTOM_SCRIPTS_KEY, THEME_KEY];
 
 export interface NotificacaoItem {
   text: string;

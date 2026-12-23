@@ -116,6 +116,23 @@ export const CROCHET_CONTENT = {
   garantia: { badge_text: 'GARANTIA DE 7 DIAS', badge_image_url: '', title: 'Conheça o material com tranquilidade.', text: 'Você tem 7 dias após a compra para avaliar o conteúdo. Se não for para você, solicite o reembolso diretamente pela plataforma de pagamento. A garantia vale para os dois planos.', trust_items: ['Pagamento pela Kiwify', 'Acesso por e-mail', '7 dias nos dois planos'], cta_label: 'QUERO MINHAS 301 RECEITAS' },
   fechamento: { title: 'Sua próxima bolsa *começa aqui.*', text: 'Escolha um modelo, separe o fio e acompanhe a receita até o acabamento. Quando quiser fazer uma bolsa nova, é só voltar à coleção.', cta_label: 'QUERO MINHAS 301 RECEITAS', note: 'Produto digital · Acesso por e-mail · Garantia de 7 dias' },
   footer: { text: '© 301 Receitas de Bolsas de Crochê. Todos os direitos reservados. Produto digital. Capas, livros e peças nas imagens são representações ilustrativas. Não inclui livros impressos, agulhas, linhas ou peças físicas. O aprendizado depende da prática de cada pessoa e não há garantia de resultados ou renda. É proibida a reprodução ou distribuição não autorizada do material.' },
+  popup: {
+    badge: 'OFERTA ESPECIAL DESTA PÁGINA',
+    title: 'Espere! Aproveite o pacote completo de crochê!',
+    text: 'Tenha acesso ao material principal e aos quatro materiais extras por apenas:',
+    price: 'R$ 14,90',
+    description: 'Receba as 301 receitas e os quatro bônus para criar, divulgar e vender suas bolsas.',
+    items: [
+      '301 Receitas de Bolsas de Crochê — Material principal.',
+      'Bônus: Do Crochê à Venda.',
+      'Bônus: Calculadora e Guia de Precificação.',
+      'Bônus: Guia de Fotos de Divulgação — aprenda a fotografar suas bolsas + 100 fotos prontas para divulgar.',
+      'Bônus: Guia das Combinações Perfeitas de Cores.',
+    ],
+    button_text: 'QUERO O PLANO COMPLETO POR {preco}',
+    button_url: CHECKOUT_LINKS.popup,
+    decline_text: 'Não, prefiro continuar com o plano básico por {preco_basico}.',
+  },
   resultados: { title: '', slides: [] },
   compre_agora: { title: 'Receba seu acesso por e-mail', text: 'Confira seus dados e escolha seu plano.', steps: [{ text: 'Informe seu e-mail corretamente.' }, { text: 'Conclua o pagamento.' }, { text: 'Receba o acesso após a confirmação.' }], images: [], warning: '', cta_label: 'VER OS PLANOS' },
 };

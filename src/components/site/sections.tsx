@@ -39,7 +39,8 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import type { BlockContent, Json } from "@/lib/blocks";
+import { POPUP_KEY, type BlockContent, type Json } from "@/lib/blocks";
+import { CHECKOUT_LINKS } from "@/lib/checkout-links";
 import { trackInitiateCheckout } from "@/lib/meta-pixel";
 import { appendUtmToUrl } from "@/lib/utm";
 import { T } from "@/components/site/editable";
@@ -1288,20 +1289,21 @@ export const SECTION_COMPONENTS: Record<
 /* Exit-intent special offer popup (once per session)                  */
 /* ------------------------------------------------------------------ */
 
-const EXIT_POPUP_ITEMS = [
-  "301 Receitas de Bolsas de Crochê — Material principal.",
-  "Bônus: Do Crochê à Venda.",
-  "Bônus: Calculadora e Guia de Precificação.",
-  "Bônus: Guia de Fotos de Divulgação — aprenda a fotografar suas bolsas + 100 fotos prontas para divulgar.",
-  "Bônus: Guia das Combinações Perfeitas de Cores.",
-];
-
-const EXIT_POPUP_PRICE = "14,90";
-const EXIT_POPUP_CHECKOUT_URL = "https://pay.kiwify.com.br/vHfvRxb";
+/** "R$ 1.014,90" → 1014.9 (0 quando não há número). */
+function priceToNumber(price: string): number {
+  const n = Number(price.replace(/[^\d,]/g, "").replace(",", "."));
+  return Number.isFinite(n) ? n : 0;
+}
 
 export function ExitIntentPopup() {
   const [open, setOpen] = useState(false);
   const basic = useBasicPlan();
+  const popup = useContext(PageBlocksCtx)[POPUP_KEY];
+  const price = str(popup, "price");
+  const fill = (text: string) =>
+    text.replace(/\{preco\}/g, price).replace(/\{preco_basico\}/g, basic ? itemStr(basic, "price") : "");
+  const savedUrl = str(popup, "button_url").trim();
+  const checkoutUrl = /^https:\/\//i.test(savedUrl) ? savedUrl : CHECKOUT_LINKS.popup;
 
   // Opens only when the visitor clicks the basic-plan (R$ 12,90) button.
   useEffect(() => {
@@ -1340,35 +1342,35 @@ export function ExitIntentPopup() {
           <X className="h-5 w-5" />
         </button>
         <span className="inline-block rounded-full bg-ve-blue px-4 py-1 text-[11px] font-extrabold tracking-wider text-ve-button-text">
-          OFERTA ESPECIAL DESTA PÁGINA
+          {str(popup, "badge")}
         </span>
         <h2 id="exit-offer-title" className="ve-heading mt-4 text-2xl font-bold leading-tight text-ve-bg sm:text-3xl">
-          Espere! Aproveite o pacote completo de crochê!
+          {str(popup, "title")}
         </h2>
         <p className="mt-3 text-sm text-ve-bg/80">
-          Tenha acesso ao material principal e aos quatro materiais extras por apenas:
+          {fill(str(popup, "text"))}
         </p>
-        <p className="mt-2 text-4xl font-extrabold text-ve-blue sm:text-5xl">R$ {EXIT_POPUP_PRICE}</p>
+        <p className="mt-2 text-4xl font-extrabold text-ve-blue sm:text-5xl">{price}</p>
         <p className="mt-3 text-sm text-ve-bg/80">
-          Receba as 301 receitas e os quatro bônus para criar, divulgar e vender suas bolsas.
+          {fill(str(popup, "description"))}
         </p>
         <ul className="mt-5 space-y-2 rounded-xl bg-white/60 p-4 text-left">
-          {EXIT_POPUP_ITEMS.map((item) => (
-            <li key={item} className="flex items-start gap-2 text-sm font-semibold text-ve-bg">
+          {list(popup, "items").map((item, i) => (
+            <li key={i} className="flex items-start gap-2 text-sm font-semibold text-ve-bg">
               <Check className="mt-0.5 h-4 w-4 shrink-0 text-ve-blue" aria-hidden />
-              <span className="min-w-0">{item}</span>
+              <span className="min-w-0">{typeof item === "string" ? fill(item) : null}</span>
             </li>
           ))}
         </ul>
         <button
           type="button"
           onClick={() => {
-            trackInitiateCheckout("Plano Completo (pop-up)", 14.9);
-            window.location.href = appendUtmToUrl(EXIT_POPUP_CHECKOUT_URL);
+            trackInitiateCheckout("Plano Completo (pop-up)", priceToNumber(price));
+            window.location.href = appendUtmToUrl(checkoutUrl);
           }}
           className="mt-6 w-full rounded-xl bg-ve-bg px-5 py-4 text-sm font-extrabold text-white shadow-lg transition duration-200 hover:-translate-y-0.5 hover:bg-ve-bg-2 hover:shadow-xl sm:text-base"
         >
-          QUERO O PLANO COMPLETO POR R$ {EXIT_POPUP_PRICE}
+          {fill(str(popup, "button_text"))}
         </button>
         <button
           type="button"
@@ -1378,7 +1380,7 @@ export function ExitIntentPopup() {
           }}
           className="mt-4 text-xs text-ve-bg/70 underline underline-offset-2 transition hover:text-ve-bg"
         >
-          Não, prefiro continuar com o plano básico por R$ 12,90.
+          {fill(str(popup, "decline_text"))}
         </button>
       </div>
     </div>

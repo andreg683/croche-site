@@ -1,6 +1,6 @@
 import { createFileRoute, Link, Outlet, redirect, useRouter } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
-import { BLOCKS } from "@/lib/blocks";
+import { BLOCKS, POPUP_KEY } from "@/lib/blocks";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/_admin")({
@@ -61,6 +61,14 @@ function AdminLayout() {
           ))}
         </nav>
         <nav className="mt-4 border-t border-border pt-4">
+          <Link
+            to="/admin/blocos/$blockKey"
+            params={{ blockKey: POPUP_KEY }}
+            className="block rounded-md px-3 py-2 text-sm text-foreground transition-colors hover:bg-accent"
+            activeProps={{ className: "block rounded-md px-3 py-2 text-sm bg-accent font-semibold" }}
+          >
+            💬 Pop-up
+          </Link>
           <Link
             to="/admin/notificacoes"
             className="block rounded-md px-3 py-2 text-sm text-foreground transition-colors hover:bg-accent"
