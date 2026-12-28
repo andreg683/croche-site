@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { getAllBlocks } from "@/lib/content.functions";
@@ -57,12 +58,25 @@ export const Route = createFileRoute("/")({
       { name: "twitter:image", content: SHARE_IMAGE_URL },
     ],
     links: [{ rel: "canonical", href: PAGE_URL }],
-    scripts: [{ src: "https://track.zuptos.com.br/v1/t.js", async: true, defer: true }],
   }),
   component: LandingPage,
 });
 
+const ZUPTOS_SCRIPT_URL = "https://track.zuptos.com.br/v1/t.js";
+
+/** Rastreamento da Zuptos. Entra depois da montagem para não alterar o HTML que o React hidrata. */
+function useZuptosTracking() {
+  useEffect(() => {
+    if (document.querySelector(`script[src="${ZUPTOS_SCRIPT_URL}"]`)) return;
+    const script = document.createElement("script");
+    script.src = ZUPTOS_SCRIPT_URL;
+    script.async = true;
+    document.head.appendChild(script);
+  }, []);
+}
+
 function LandingPage() {
+  useZuptosTracking();
   const { data } = useSuspenseQuery(blocksQuery);
   const { data: layout } = useSuspenseQuery(layoutQuery);
 
