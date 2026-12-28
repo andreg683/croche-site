@@ -17,6 +17,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { trackPageView } from "@/lib/meta-pixel";
 import { captureUtm } from "@/lib/utm";
 import { CustomHeadScripts } from "@/components/site/CustomHeadScripts";
+import { installAssetRecovery } from "@/lib/recover-assets";
 
 
 function NotFoundComponent() {
@@ -78,6 +79,8 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
     </div>
   );
 }
+
+installAssetRecovery();
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
