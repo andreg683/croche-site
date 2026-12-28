@@ -55,16 +55,33 @@ export function utmEventFields(): Record<string, string> {
   return fields;
 }
 
+const ZUPTOS_CHECKOUT_HOST = "app.zuptos.com.br";
+
+/**
+ * O script da Zuptos só acompanha links <a>, e os botões da página redirecionam por código.
+ * Aqui o endereço do checkout da Zuptos recebe os mesmos parâmetros de rastreamento.
+ */
+function decorateForZuptos(url: string): string {
+  if (typeof window === "undefined") return url;
+  const zt = (window as { zt?: { decorate?: (url: string) => string } }).zt;
+  if (!zt?.decorate) return url;
+  try {
+    return new URL(url).host === ZUPTOS_CHECKOUT_HOST ? zt.decorate(url) : url;
+  } catch {
+    return url;
+  }
+}
+
 export function appendUtmToUrl(url: string): string {
   if (!url || url === "#") return url;
   const utm = getStoredUtm();
   const entries = Object.entries(utm).filter(([, v]) => typeof v === "string" && v);
-  if (entries.length === 0) return url;
+  if (entries.length === 0) return decorateForZuptos(url);
   try {
     const base = typeof window !== "undefined" ? window.location.href : undefined;
     const parsed = new URL(url, base);
     for (const [key, value] of entries) parsed.searchParams.set(key, value as string);
-    return parsed.toString();
+    return decorateForZuptos(parsed.toString());
   } catch {
     return url;
   }

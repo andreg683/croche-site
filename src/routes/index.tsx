@@ -57,6 +57,7 @@ export const Route = createFileRoute("/")({
       { name: "twitter:image", content: SHARE_IMAGE_URL },
     ],
     links: [{ rel: "canonical", href: PAGE_URL }],
+    scripts: [{ src: "https://track.zuptos.com.br/v1/t.js", async: true, defer: true }],
   }),
   component: LandingPage,
 });

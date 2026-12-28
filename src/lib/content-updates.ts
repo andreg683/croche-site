@@ -103,6 +103,32 @@ function updatePlan(plan: Json): Json {
   return next;
 }
 
+/**
+ * As videoaulas saíram da oferta, mas continuam salvas no banco. A lista de bônus também
+ * alimenta o Plano Completo, então desligar a seção não basta: o item é retirado aqui.
+ */
+function removeVideoLessons(blocks: Record<string, BlockContent>) {
+  for (const key of ["bonus", "popup"]) {
+    const block = blocks[key];
+    const items = block?.["items"];
+    if (!block || !Array.isArray(items)) continue;
+    blocks[key] = { ...block, items: items.filter((i) => !/videoaula/i.test(JSON.stringify(i))) };
+  }
+  const bonuses = blocks["bonus"]?.["items"];
+  const planos = blocks["planos"];
+  if (planos && Array.isArray(planos["plans"]) && Array.isArray(bonuses) && bonuses.length === 4) {
+    blocks["planos"] = {
+      ...planos,
+      plans: planos["plans"].map((plan) => {
+        if (!plan || typeof plan !== "object" || Array.isArray(plan)) return plan;
+        const highlight = plan["offer_highlight"];
+        if (typeof highlight !== "string") return plan;
+        return { ...plan, offer_highlight: highlight.replace(/\b5 BÔNUS/g, "4 BÔNUS") };
+      }),
+    };
+  }
+}
+
 export function applyContentUpdates(
   blocks: Record<string, BlockContent>,
 ): Record<string, BlockContent> {
@@ -114,5 +140,6 @@ export function applyContentUpdates(
   if (planos && Array.isArray(planos["plans"])) {
     out["planos"] = { ...planos, plans: planos["plans"].map(updatePlan) };
   }
+  removeVideoLessons(out);
   return out;
 }
