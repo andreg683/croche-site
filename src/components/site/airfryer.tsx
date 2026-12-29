@@ -613,12 +613,35 @@ function InstagramSection({ content }: SectionProps) {
 
 /* ---------- 10. Oferta ---------- */
 
+/** Fica verdadeiro no instante em que o prazo do timer acaba. */
+function useOfferEnded(): boolean {
+  const end = parseDeadline(str(useContext(PageBlocksCtx)["af_timer"], "deadline"));
+  const [ended, setEnded] = useState(false);
+  useEffect(() => {
+    if (end === null) return setEnded(false);
+    let id: ReturnType<typeof setTimeout>;
+    const check = () => {
+      const left = end - Date.now();
+      setEnded(left <= 0);
+      // setTimeout não aceita esperas maiores que ~24 dias; reavalia de hora em hora.
+      if (left > 0) id = setTimeout(check, Math.min(left, 3_600_000));
+    };
+    check();
+    return () => clearTimeout(id);
+  }, [end]);
+  return ended;
+}
+
 function OfertaSection({ content }: SectionProps) {
-  const url = str(content, "button_url").trim();
+  const after = plain(str(content, "after_price"));
+  // Acabou a oferta: vale o preço normal e, se houver, o checkout dele.
+  const regular = useOfferEnded() && after !== "";
+  const priceKey = regular ? "after_price" : "price";
+  const url = ((regular && str(content, "after_url")) || str(content, "button_url")).trim();
   const ready = /^https:\/\//i.test(url);
   const buy = () => {
     if (!ready) return;
-    trackInitiateCheckout(plain(str(content, "title")), parsePrice(str(content, "price")));
+    trackInitiateCheckout(plain(str(content, "title")), parsePrice(str(content, priceKey)));
     window.location.href = appendUtmToUrl(url);
   };
   return (
@@ -634,15 +657,24 @@ function OfertaSection({ content }: SectionProps) {
           {texts(content, "items").map((_, i) => (
             <li key={i} className="flex items-start gap-3 py-2.5 font-bold text-ve-title">
               <span className="mt-0.5 font-black text-ve-blue" aria-hidden>✓</span>
-              <span><T c={content?.["items"]} k={i} /></span>
+              <span>
+                <T c={content?.["items"]} k={i} />
+                {/* O primeiro item é o produto principal: mostra o preço dele fora da oferta. */}
+                {i === 0 && after && !regular ? (
+                  <span className="text-ve-blue">
+                    {" "}
+                    (<T c={content} k="after_price" /> <T c={content} k="after_label" />)
+                  </span>
+                ) : null}
+              </span>
             </li>
           ))}
         </ul>
         <p className="mt-6 font-bold text-ve-text">
-          <T c={content} k="price_label" />
+          <T c={content} k={regular ? "after_price_label" : "price_label"} />
         </p>
         <p className="mt-1 font-[family-name:Lora] text-6xl font-bold leading-tight text-ve-blue">
-          <T c={content} k="price" />
+          <T c={content} k={priceKey} />
         </p>
         <p className="text-sm font-bold text-ve-muted">
           <T c={content} k="price_note" />

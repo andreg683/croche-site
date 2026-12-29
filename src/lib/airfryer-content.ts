@@ -134,8 +134,13 @@ export const AIRFRYER_CONTENT: Record<string, BlockContent> = {
       "Bônus 5: Air Fryer Sempre Limpa *(custaria R$ 10)*",
       "7 dias de garantia",
     ],
-    price_label: "Tudo isso, no preço de lançamento, por",
+    price_label: "Tudo isso por",
     price: "R$ 19,90",
+    // Preço cobrado de verdade depois do prazo do timer: a página troca sozinha.
+    after_label: "depois da oferta",
+    after_price: "R$ 97",
+    after_price_label: "Tudo isso por",
+    after_url: "",
     price_note: "Pagamento único, no Pix ou no cartão",
     button_text: "SIM, QUERO MINHAS RECEITAS",
     // Vazio = botão "Abre em breve".
