@@ -651,7 +651,7 @@ function OfertaSection({ content }: SectionProps) {
         <p className="mt-6 font-bold text-ve-text">
           <T c={content} k="price_label" />
         </p>
-        <p className="mt-1 font-[family-name:Lora] text-6xl font-bold leading-tight text-ve-blue">
+        <p className="mt-1 font-[family-name:Lora] text-6xl font-black leading-tight text-ve-blue">
           <T c={content} k="price" />
         </p>
         <p className="text-sm font-bold text-ve-muted">
