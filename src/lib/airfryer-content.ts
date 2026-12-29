@@ -11,8 +11,8 @@ const recipe = (id: string, title: string, time: string, ingredients: string) =>
 export const AIRFRYER_CONTENT: Record<string, BlockContent> = {
   af_timer: {
     label: "A oferta expira em",
-    // Prazo único para todos os visitantes (15 dias a partir de 29/12/2026).
-    deadline: "2027-01-13T23:59:59-03:00",
+    // Prazo único e real, igual para todos os visitantes. Quando acaba, o relógio some.
+    deadline: "2026-12-30T02:01:06-03:00",
   },
   af_hero: {
     headline: "300 receitas para tirar sua Air Fryer *da batata com nugget*",

@@ -186,8 +186,8 @@ export function OfferTimer({ content }: SectionProps) {
   if (!Number.isFinite(end) || (now !== null && now >= end)) return null;
   const left = now === null ? null : Math.floor((end - now) / 1000);
   const two = (n: number) => String(n).padStart(2, "0");
-  // Dias, horas e minutos.
-  const parts = left === null ? null : [Math.floor(left / 86400), Math.floor((left % 86400) / 3600), Math.floor((left % 3600) / 60)];
+  // Horas, minutos e segundos (prazos com mais de um dia somam nas horas).
+  const parts = left === null ? null : [Math.floor(left / 3600), Math.floor((left % 3600) / 60), left % 60];
   return (
     <div className="sticky top-0 z-40 flex items-center justify-center gap-3 border-b border-ve-border bg-ve-bg px-4 py-2 shadow-sm">
       <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-ve-blue text-white">
@@ -200,7 +200,7 @@ export function OfferTimer({ content }: SectionProps) {
         <p
           className="mt-1 text-center text-xl font-black leading-none tabular-nums tracking-wide text-ve-title"
           role="timer"
-          aria-label={parts ? `Faltam ${parts[0]} dias, ${parts[1]} horas e ${parts[2]} minutos` : undefined}
+          aria-label={parts ? `Faltam ${parts[0]} horas e ${parts[1]} minutos` : undefined}
         >
           {parts ? parts.map(two).join(" : ") : "-- : -- : --"}
         </p>
