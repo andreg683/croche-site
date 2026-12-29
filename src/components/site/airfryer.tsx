@@ -513,6 +513,19 @@ function BeneficiosSection({ content }: SectionProps) {
 
 /* ---------- 8. Bônus ---------- */
 
+/** Linha vermelha do bônus: o primeiro valor em R$ sai riscado, o resto fica como foi escrito. */
+function PriceLine({ text }: { text: string }) {
+  const m = /R\$\s*\d+(?:[.,]\d+)*/.exec(text);
+  if (!m) return <>{text}</>;
+  return (
+    <>
+      {text.slice(0, m.index)}
+      <s className="whitespace-nowrap text-base decoration-2">{m[0]}</s>
+      {text.slice(m.index + m[0].length)}
+    </>
+  );
+}
+
 function BonusSection({ content }: SectionProps) {
   return (
     <Section id="bonus">
@@ -533,12 +546,9 @@ function BonusSection({ content }: SectionProps) {
             <p className="mt-2 px-3 text-sm leading-relaxed text-ve-text">
               <T c={item} k="text" />
             </p>
-            {plain(str(item, "old_price")) ? (
+            {plain(str(item, "price_line")) ? (
               <p className="mt-auto px-3 pt-4 text-sm font-bold text-[#c4241a]">
-                <T c={content} k="old_price_label" />{" "}
-                <s className="whitespace-nowrap text-base decoration-2">
-                  <T c={item} k="old_price" />
-                </s>
+                <PriceLine text={plain(str(item, "price_line"))} />
                 <strong className="mt-1 block text-lg font-black uppercase leading-none text-[#1f7a33]">
                   <T c={content} k="tag" />
                 </strong>
@@ -631,14 +641,13 @@ function useOfferEnded(): boolean {
 
 function OfertaSection({ content }: SectionProps) {
   const after = plain(str(content, "after_price"));
-  // Acabou a oferta: vale o preço normal e, se houver, o checkout dele.
-  const regular = useOfferEnded() && after !== "";
-  const priceKey = regular ? "after_price" : "price";
-  const url = ((regular && str(content, "after_url")) || str(content, "button_url")).trim();
+  // Preço e link só mudam pelo painel; no fim do prazo some apenas o aviso "depois da oferta".
+  const ended = useOfferEnded();
+  const url = str(content, "button_url").trim();
   const ready = /^https:\/\//i.test(url);
   const buy = () => {
     if (!ready) return;
-    trackInitiateCheckout(plain(str(content, "title")), parsePrice(str(content, priceKey)));
+    trackInitiateCheckout(plain(str(content, "title")), parsePrice(str(content, "price")));
     window.location.href = appendUtmToUrl(url);
   };
   return (
@@ -657,7 +666,7 @@ function OfertaSection({ content }: SectionProps) {
               <span>
                 <T c={content?.["items"]} k={i} />
                 {/* O primeiro item é o produto principal: mostra o preço dele fora da oferta. */}
-                {i === 0 && after && !regular ? (
+                {i === 0 && after && !ended ? (
                   <span className="text-ve-blue">
                     {" "}
                     (<T c={content} k="after_price" /> <T c={content} k="after_label" />)
@@ -668,10 +677,10 @@ function OfertaSection({ content }: SectionProps) {
           ))}
         </ul>
         <p className="mt-6 font-bold text-ve-text">
-          <T c={content} k={regular ? "after_price_label" : "price_label"} />
+          <T c={content} k="price_label" />
         </p>
         <p className="mt-1 font-[family-name:Lora] text-6xl font-bold leading-tight text-ve-blue">
-          <T c={content} k={priceKey} />
+          <T c={content} k="price" />
         </p>
         <p className="text-sm font-bold text-ve-muted">
           <T c={content} k="price_note" />

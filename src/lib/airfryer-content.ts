@@ -101,14 +101,13 @@ export const AIRFRYER_CONTENT: Record<string, BlockContent> = {
     title: "5 bônus que *vão junto*",
     text: "Cardápio, temperos, molhos, sucos e limpeza. Todos já estão inclusos no seu pedido, sem pagar nada a mais.",
     items: [
-      { image_url: "/images/af/bonus-1.webp", title: "Cardápio do Mês", text: "30 dias planejados, com listas de compras para 2 e 4 pessoas e um guia para guardar e aproveitar as sobras.", old_price: "R$ 27" },
-      { image_url: "/images/af/bonus-2.webp", title: "Mestre dos Temperos", text: "24 misturas e marinadas para frango, carne, porco, peixe, legumes e batata.", old_price: "R$ 27" },
-      { image_url: "/images/af/bonus-3.webp", title: "30 Molhos da Casa", text: "Cremosos, de tomate, com ervas e agridoces para acompanhar os pratos.", old_price: "R$ 19" },
-      { image_url: "/images/af/bonus-4.webp", title: "30 Sucos Naturais", text: "Verdes, cítricos, vermelhos e refrescantes para servir na hora.", old_price: "R$ 17" },
-      { image_url: "/images/af/bonus-5.webp", title: "Air Fryer Sempre Limpa", text: "Da limpeza depois do uso à gordura grudada, sem estragar o aparelho.", old_price: "R$ 10" },
+      { image_url: "/images/af/bonus-1.webp", title: "Cardápio do Mês", text: "30 dias planejados, com listas de compras para 2 e 4 pessoas e um guia para guardar e aproveitar as sobras.", price_line: "Separado, custaria R$ 27" },
+      { image_url: "/images/af/bonus-2.webp", title: "Mestre dos Temperos", text: "24 misturas e marinadas para frango, carne, porco, peixe, legumes e batata.", price_line: "Separado, custaria R$ 27" },
+      { image_url: "/images/af/bonus-3.webp", title: "30 Molhos da Casa", text: "Cremosos, de tomate, com ervas e agridoces para acompanhar os pratos.", price_line: "Separado, custaria R$ 19" },
+      { image_url: "/images/af/bonus-4.webp", title: "30 Sucos Naturais", text: "Verdes, cítricos, vermelhos e refrescantes para servir na hora.", price_line: "Separado, custaria R$ 17" },
+      { image_url: "/images/af/bonus-5.webp", title: "Air Fryer Sempre Limpa", text: "Da limpeza depois do uso à gordura grudada, sem estragar o aparelho.", price_line: "Separado, custaria R$ 10" },
     ],
     // Os bônus ainda não são vendidos separados: o texto não pode afirmar um preço já cobrado.
-    old_price_label: "Separado, custaria",
     tag: "Grátis",
     cta_label: "QUERO TUDO ISSO",
   },
@@ -136,11 +135,9 @@ export const AIRFRYER_CONTENT: Record<string, BlockContent> = {
     ],
     price_label: "Tudo isso por",
     price: "R$ 19,90",
-    // Preço cobrado de verdade depois do prazo do timer: a página troca sozinha.
+    // Preço que passa a valer depois do prazo (troca feita à mão, no painel e na Zuptos).
     after_label: "depois da oferta",
     after_price: "R$ 97",
-    after_price_label: "Tudo isso por",
-    after_url: "",
     price_note: "Pagamento único, no Pix ou no cartão",
     button_text: "SIM, QUERO MINHAS RECEITAS",
     // Vazio = botão "Abre em breve".
