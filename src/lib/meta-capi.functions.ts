@@ -1,7 +1,29 @@
 import { createServerFn } from "@tanstack/react-start";
 import { getRequest } from "@tanstack/react-start/server";
 
-const PIXEL_ID = "1205648081987613";
+/** Cada pixel tem o próprio token, guardado só nas variáveis de ambiente da hospedagem. */
+const PIXELS = [
+  { id: "1205648081987613", tokenEnv: "META_CAPI_TOKEN" },
+  { id: "2394379248060708", tokenEnv: "META_CAPI_TOKEN_2" },
+] as const;
+
+async function sendToPixel(pixelId: string, token: string, payload: unknown): Promise<boolean> {
+  try {
+    const res = await fetch(
+      `https://graph.facebook.com/v21.0/${pixelId}/events?access_token=${encodeURIComponent(token)}`,
+      {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(payload),
+      },
+    );
+    if (res.ok) return true;
+    console.error("[meta-capi] request failed", pixelId, res.status, await res.text());
+  } catch (error) {
+    console.error("[meta-capi] error", pixelId, error);
+  }
+  return false;
+}
 
 type CapiInput = {
   event_name: string;
@@ -22,8 +44,8 @@ export const sendMetaEvent = createServerFn({ method: "POST" })
     return input;
   })
   .handler(async ({ data }) => {
-    const token = process.env["META_CAPI_TOKEN"];
-    if (!token) return { ok: false, error: "missing_token" };
+    const targets = PIXELS.map((p) => ({ id: p.id, token: process.env[p.tokenEnv]?.trim() }));
+    if (!targets.some((p) => p.token)) return { ok: false, error: "missing_token" };
 
     const headers = getRequest()?.headers;
     const ip =
@@ -52,22 +74,15 @@ export const sendMetaEvent = createServerFn({ method: "POST" })
       ],
     };
 
-    try {
-      const res = await fetch(
-        `https://graph.facebook.com/v21.0/${PIXEL_ID}/events?access_token=${encodeURIComponent(token)}`,
-        {
-          method: "POST",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify(payload),
-        },
-      );
-      if (!res.ok) {
-        console.error("[meta-capi] request failed", res.status, await res.text());
-        return { ok: false, error: "request_failed" };
-      }
-      return { ok: true };
-    } catch (error) {
-      console.error("[meta-capi] error", error);
-      return { ok: false, error: "request_failed" };
-    }
+    const results = await Promise.all(
+      targets.map(async (p) => ({
+        pixel: p.id,
+        status: !p.token
+          ? "missing_token"
+          : (await sendToPixel(p.id, p.token, payload))
+            ? "sent"
+            : "request_failed",
+      })),
+    );
+    return { ok: results.every((p) => p.status === "sent"), pixels: results };
   });
