@@ -186,15 +186,8 @@ export function OfferTimer({ content }: SectionProps) {
   if (!Number.isFinite(end) || (now !== null && now >= end)) return null;
   const left = now === null ? null : Math.floor((end - now) / 1000);
   const two = (n: number) => String(n).padStart(2, "0");
-  const parts: [string, string][] =
-    left === null
-      ? [["--", "dias"], ["--", "h"], ["--", "min"], ["--", "s"]]
-      : [
-          [two(Math.floor(left / 86400)), "dias"],
-          [two(Math.floor((left % 86400) / 3600)), "h"],
-          [two(Math.floor((left % 3600) / 60)), "min"],
-          [two(left % 60), "s"],
-        ];
+  // Dias, horas e minutos.
+  const parts = left === null ? null : [Math.floor(left / 86400), Math.floor((left % 86400) / 3600), Math.floor((left % 3600) / 60)];
   return (
     <div className="sticky top-0 z-40 flex items-center justify-center gap-3 border-b border-ve-border bg-ve-bg px-4 py-2 shadow-sm">
       <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-ve-blue text-white">
@@ -204,13 +197,12 @@ export function OfferTimer({ content }: SectionProps) {
         <p className="text-[10px] font-black uppercase leading-none tracking-wider text-ve-blue">
           <T c={content} k="label" />
         </p>
-        <p className="mt-1 flex gap-2 text-lg font-black leading-none tabular-nums text-ve-title" role="timer">
-          {parts.map(([value, unit]) => (
-            <span key={unit}>
-              {value}
-              <small className="ml-0.5 text-[10px] font-bold text-ve-muted">{unit}</small>
-            </span>
-          ))}
+        <p
+          className="mt-1 text-center text-xl font-black leading-none tabular-nums tracking-wide text-ve-title"
+          role="timer"
+          aria-label={parts ? `Faltam ${parts[0]} dias, ${parts[1]} horas e ${parts[2]} minutos` : undefined}
+        >
+          {parts ? parts.map(two).join(" : ") : "-- : -- : --"}
         </p>
       </div>
     </div>
