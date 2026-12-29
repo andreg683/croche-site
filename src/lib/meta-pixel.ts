@@ -3,7 +3,8 @@ import { utmEventFields } from "./utm";
 import { logPageEvent } from "./page-events";
 
 
-export const META_PIXEL_ID = "1205648081987613";
+/** Todos recebem os mesmos eventos no navegador. O envio pelo servidor (CAPI) usa só o primeiro. */
+export const META_PIXEL_IDS = ["1205648081987613", "2394379248060708"] as const;
 
 declare global {
   interface Window {
@@ -47,7 +48,7 @@ export function initMetaPixel(): void {
   script.src = "https://connect.facebook.net/en_US/fbevents.js";
   document.head.appendChild(script);
 
-  fbq("init", META_PIXEL_ID);
+  for (const id of META_PIXEL_IDS) fbq("init", id);
 }
 
 async function waitForFbp(timeoutMs = 3000): Promise<string | undefined> {
