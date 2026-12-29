@@ -14,7 +14,7 @@ import type { BlockContent } from "@/lib/blocks";
 import { ThemeStyle } from "@/components/site/ThemeStyle";
 import type { ThemeConfig } from "@/lib/theme";
 
-const PAGE_URL = "https://croche-site.vercel.app/";
+const PAGE_URL = "https://tudonaairfryer.vercel.app/";
 const PAGE_TITLE = "301 Receitas de Bolsas de Crochê";
 const PAGE_DESCRIPTION =
   "301 receitas de bolsas de crochê, com medidas, montagem e acabamento, para usar, presentear ou vender.";
