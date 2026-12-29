@@ -24,11 +24,11 @@ export const AIRFRYER_CONTENT: Record<string, BlockContent> = {
   },
   af_depoimentos: { title: "Veja o que estão falando do *Tudo na Air Fryer*", slides: [] },
   af_problema: {
-    title: "Sua Air Fryer só faz *sempre a mesma coisa?*",
+    title: "Acontece aí *na sua casa também?*",
     items: [
-      "O delivery entra em cena sempre que falta ideia para o jantar",
-      "A Air Fryer virou máquina de batata congelada",
-      "Você acha uma receita solta e ela não diz o tempo nem a temperatura",
+      "Todo mês vão embora R$ 200, R$ 300, às vezes quase R$ 500 em delivery",
+      "A Air Fryer fica parada em cima da geladeira, sem uso",
+      "Você tenta uma receita nova e ela nunca dá certo",
     ],
     closing: "O aparelho dá conta de *café da manhã, almoço, lanche, jantar e sobremesa*. Só faltava ter a receita certa na mão.",
   },
