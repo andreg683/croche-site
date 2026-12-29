@@ -118,7 +118,13 @@ export const BLOCKS: BlockDef[] = [
     fields: [
       ta("title", "Título"),
       ta("text", "Texto"),
-      list("items", "Bônus", "Bônus", [img("image_url", "Capa"), t("title", "Título"), ta("text", "Descrição")]),
+      list("items", "Bônus", "Bônus", [
+        img("image_url", "Capa"),
+        t("title", "Título"),
+        ta("text", "Descrição"),
+        t("old_price", "Preço separado, riscado (ex.: R$ 27; vazio não mostra)"),
+      ]),
+      t("old_price_label", "Texto antes do preço riscado"),
       t("tag", "Selo de cada bônus"),
       t("cta_label", "Texto do botão (leva até a oferta)"),
     ],

@@ -536,9 +536,21 @@ function BonusSection({ content }: SectionProps) {
             <p className="mt-2 px-3 text-sm leading-relaxed text-ve-text">
               <T c={item} k="text" />
             </p>
-            <p className="mt-3 inline-block rounded-full bg-[#fbe6d6] px-4 py-1 text-xs font-black uppercase tracking-wide text-ve-blue">
-              <T c={content} k="tag" />
-            </p>
+            {plain(str(item, "old_price")) ? (
+              <p className="mt-3 px-3 text-sm font-bold text-[#c4241a]">
+                <T c={content} k="old_price_label" />{" "}
+                <s className="whitespace-nowrap text-base decoration-2">
+                  <T c={item} k="old_price" />
+                </s>
+                <strong className="mt-1 block text-lg font-black uppercase leading-none text-[#1f7a33]">
+                  <T c={content} k="tag" />
+                </strong>
+              </p>
+            ) : (
+              <p className="mt-3 inline-block rounded-full bg-[#fbe6d6] px-4 py-1 text-xs font-black uppercase tracking-wide text-ve-blue">
+                <T c={content} k="tag" />
+              </p>
+            )}
           </article>
         ))}
       </div>
