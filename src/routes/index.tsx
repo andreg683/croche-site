@@ -79,7 +79,7 @@ function LandingPage() {
     <main className="vt-theme min-h-screen bg-ve-bg">
       <ThemeStyle theme={data[THEME_KEY] as ThemeConfig | undefined} />
       <RevealController />
-      <PageFrame blocks={data}>
+      <PageFrame>
         {layout
           .filter((row) => row.enabled && SECTION_COMPONENTS[row.block_key])
           .map((row) => {

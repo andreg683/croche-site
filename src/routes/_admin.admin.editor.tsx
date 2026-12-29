@@ -367,7 +367,7 @@ function EditorPage() {
             <ThemeStyle theme={theme} />
             <EditProvider enabled={tab === "textos"} root={state.blocks} onChange={onTextChange}>
               <main className="vt-theme min-h-screen bg-ve-bg">
-                <PageFrame blocks={state.blocks as Record<string, BlockContent | undefined>}>
+                <PageFrame>
                   {layout.map((row) => {
                     const Section = SECTIONS[row.block_key]!;
                     return (

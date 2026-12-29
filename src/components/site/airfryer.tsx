@@ -1,7 +1,5 @@
 import {
-  createContext,
   useCallback,
-  useContext,
   useEffect,
   useRef,
   useState,
@@ -65,20 +63,8 @@ function parsePrice(label: string): number | undefined {
 
 /* ---------- Contexto e animação de entrada ---------- */
 
-const PageBlocksCtx = createContext<Record<string, BlockContent | undefined>>({});
-
-export function PageFrame({
-  blocks,
-  children,
-}: {
-  blocks: Record<string, BlockContent | undefined>;
-  children: ReactNode;
-}) {
-  return (
-    <PageBlocksCtx.Provider value={blocks}>
-      <div className="ve-page">{children}</div>
-    </PageBlocksCtx.Provider>
-  );
+export function PageFrame({ children }: { children: ReactNode }) {
+  return <div className="ve-page">{children}</div>;
 }
 
 /** Liga a animação de entrada dos elementos `.ve-reveal`. */
@@ -180,12 +166,12 @@ function useNow(): number | null {
   return now;
 }
 
-/** Contagem para uma data fixa, igual para todo mundo. Some quando o prazo acaba. */
+/** Contagem para uma data fixa, igual para todo mundo. Quando o prazo acaba, fica em 00 : 00 : 00. */
 export function OfferTimer({ content }: SectionProps) {
   const now = useNow();
   const end = parseDeadline(str(content, "deadline"));
-  if (end === null || (now !== null && now >= end)) return null;
-  const left = now === null ? null : Math.floor((end - now) / 1000);
+  if (end === null) return null;
+  const left = now === null ? null : Math.max(0, Math.floor((end - now) / 1000));
   return (
     <div className="sticky top-0 z-40 flex justify-center border-b border-ve-border bg-ve-bg px-4 py-2 shadow-sm">
       <div className="text-center">
@@ -620,29 +606,9 @@ function InstagramSection({ content }: SectionProps) {
 
 /* ---------- 10. Oferta ---------- */
 
-/** Fica verdadeiro no instante em que o prazo do timer acaba. */
-function useOfferEnded(): boolean {
-  const end = parseDeadline(str(useContext(PageBlocksCtx)["af_timer"], "deadline"));
-  const [ended, setEnded] = useState(false);
-  useEffect(() => {
-    if (end === null) return setEnded(false);
-    let id: ReturnType<typeof setTimeout>;
-    const check = () => {
-      const left = end - Date.now();
-      setEnded(left <= 0);
-      // setTimeout não aceita esperas maiores que ~24 dias; reavalia de hora em hora.
-      if (left > 0) id = setTimeout(check, Math.min(left, 3_600_000));
-    };
-    check();
-    return () => clearTimeout(id);
-  }, [end]);
-  return ended;
-}
-
 function OfertaSection({ content }: SectionProps) {
   const after = plain(str(content, "after_price"));
-  // Preço e link só mudam pelo painel; no fim do prazo some apenas o aviso "depois da oferta".
-  const ended = useOfferEnded();
+  // Preço, link e avisos só mudam pelo painel, inclusive depois do fim do prazo.
   const url = str(content, "button_url").trim();
   const ready = /^https:\/\//i.test(url);
   const buy = () => {
@@ -666,7 +632,7 @@ function OfertaSection({ content }: SectionProps) {
               <span>
                 <T c={content?.["items"]} k={i} />
                 {/* O primeiro item é o produto principal: mostra o preço dele fora da oferta. */}
-                {i === 0 && after && !ended ? (
+                {i === 0 && after ? (
                   <span className="text-ve-blue">
                     {" "}
                     (<T c={content} k="after_price" /> <T c={content} k="after_label" />)

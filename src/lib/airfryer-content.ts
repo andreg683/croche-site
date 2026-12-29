@@ -11,7 +11,7 @@ const recipe = (id: string, title: string, time: string, ingredients: string) =>
 export const AIRFRYER_CONTENT: Record<string, BlockContent> = {
   af_timer: {
     label: "A oferta expira em",
-    // Prazo único e real, igual para todos os visitantes. Quando acaba, o relógio some.
+    // Prazo único e real, igual para todos os visitantes. Quando acaba, o relógio fica zerado.
     deadline: "2026-12-30T02:01:06-03:00",
   },
   af_hero: {
