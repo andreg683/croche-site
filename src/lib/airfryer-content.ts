@@ -136,8 +136,8 @@ export const AIRFRYER_CONTENT: Record<string, BlockContent> = {
     price: "R$ 19,90",
     price_note: "Pagamento único, no Pix ou no cartão",
     button_text: "SIM, QUERO MINHAS RECEITAS",
-    // Vazio = botão "Abre em breve". Checkout: https://app.zuptos.com.br/checkout/d9091c7a5d225e82
-    button_url: "",
+    // Vazio = botão "Abre em breve".
+    button_url: "https://app.zuptos.com.br/checkout/237874ef83ba0fad",
     note: "📧 Você recebe o acesso no seu e-mail",
   },
   af_garantia: {
