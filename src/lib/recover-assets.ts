@@ -23,11 +23,24 @@ async function recover() {
   document
     .querySelectorAll<HTMLLinkElement>('link[rel="modulepreload"]')
     .forEach((link) => urls.add(link.href));
+  stylesheets().forEach((link) => urls.add(link.href));
   await Promise.allSettled([...urls].map((url) => fetch(url, { cache: "reload" })));
   window.location.reload();
+}
+
+function stylesheets(): HTMLLinkElement[] {
+  return [...document.querySelectorAll<HTMLLinkElement>(`link[rel="stylesheet"][href^="/assets/"]`)];
+}
+
+/** Sem a folha de estilo, `--radius` (definida nela) não existe e a página aparece sem layout. */
+function checkStylesheets() {
+  const loaded = getComputedStyle(document.documentElement).getPropertyValue("--radius").trim();
+  if (!loaded && stylesheets().length > 0) void recover();
 }
 
 export function installAssetRecovery() {
   if (typeof window === "undefined") return;
   window.addEventListener("vite:preloadError", () => void recover());
+  if (document.readyState === "complete") checkStylesheets();
+  else window.addEventListener("load", checkStylesheets, { once: true });
 }
