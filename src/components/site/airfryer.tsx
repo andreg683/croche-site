@@ -188,12 +188,9 @@ export function OfferTimer({ content }: SectionProps) {
   const left = now === null ? null : Math.floor((end - now) / 1000);
   return (
     <div className="sticky top-0 z-40 flex justify-center border-b border-ve-border bg-ve-bg px-4 py-2 shadow-sm">
-      {/* O ícone fica fora do bloco para o texto e os números ficarem no centro exato da tela. */}
-      <div className="relative text-center">
-        <span className="absolute right-full top-1/2 mr-3 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full bg-ve-blue text-white">
-          <Clock className="h-[18px] w-[18px]" aria-hidden />
-        </span>
-        <p className="text-[10px] font-black uppercase leading-none tracking-wider text-ve-blue">
+      <div className="text-center">
+        <p className="flex items-center justify-center gap-1.5 text-[11px] font-black uppercase leading-none tracking-wider text-ve-blue">
+          <Clock className="h-3.5 w-3.5" strokeWidth={3} aria-hidden />
           <T c={content} k="label" />
         </p>
         <p
@@ -525,7 +522,7 @@ function BonusSection({ content }: SectionProps) {
         {items(content, "items").map((item, i) => (
           <article
             key={i}
-            className={`ve-reveal w-[calc(50%-0.5rem)] overflow-hidden rounded-2xl bg-white pb-5 text-center shadow-lg @2xl/page:w-[calc(33.333%-1rem)] ${i % 2 ? "@2xl/page:rotate-1" : "@2xl/page:-rotate-1"}`}
+            className={`ve-reveal flex w-[calc(50%-0.5rem)] flex-col items-center overflow-hidden rounded-2xl bg-white pb-5 text-center shadow-lg @2xl/page:w-[calc(33.333%-1rem)] ${i % 2 ? "@2xl/page:rotate-1" : "@2xl/page:-rotate-1"}`}
           >
             {str(item, "image_url") ? (
               <img src={str(item, "image_url")} alt={`Capa do bônus ${plain(str(item, "title"))}`} width={560} height={1000} loading="lazy" className="aspect-[4/5] w-full object-cover object-top" />
@@ -537,7 +534,7 @@ function BonusSection({ content }: SectionProps) {
               <T c={item} k="text" />
             </p>
             {plain(str(item, "old_price")) ? (
-              <p className="mt-3 px-3 text-sm font-bold text-[#c4241a]">
+              <p className="mt-auto px-3 pt-4 text-sm font-bold text-[#c4241a]">
                 <T c={content} k="old_price_label" />{" "}
                 <s className="whitespace-nowrap text-base decoration-2">
                   <T c={item} k="old_price" />
@@ -547,7 +544,7 @@ function BonusSection({ content }: SectionProps) {
                 </strong>
               </p>
             ) : (
-              <p className="mt-3 inline-block rounded-full bg-[#fbe6d6] px-4 py-1 text-xs font-black uppercase tracking-wide text-ve-blue">
+              <p className="mt-auto inline-block rounded-full bg-[#fbe6d6] px-4 py-1 text-xs font-black uppercase tracking-wide text-ve-blue">
                 <T c={content} k="tag" />
               </p>
             )}

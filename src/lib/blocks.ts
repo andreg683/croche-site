@@ -124,7 +124,7 @@ export const BLOCKS: BlockDef[] = [
         ta("text", "Descrição"),
         t("old_price", "Preço separado, riscado (ex.: R$ 27; vazio não mostra)"),
       ]),
-      t("old_price_label", "Texto antes do preço riscado"),
+      t("old_price_label", "Texto antes do preço riscado de todos os bônus (ex.: De)"),
       t("tag", "Selo de cada bônus"),
       t("cta_label", "Texto do botão (leva até a oferta)"),
     ],

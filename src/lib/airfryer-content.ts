@@ -101,7 +101,7 @@ export const AIRFRYER_CONTENT: Record<string, BlockContent> = {
     title: "5 bônus que *vão junto*",
     text: "Cardápio, temperos, molhos, sucos e limpeza. Todos já estão inclusos no seu pedido, sem pagar nada a mais.",
     items: [
-      { image_url: "/images/af/bonus-1.webp", title: "Cardápio do Mês", text: "30 dias planejados, com listas de compras para 2 e 4 pessoas.", old_price: "R$ 27" },
+      { image_url: "/images/af/bonus-1.webp", title: "Cardápio do Mês", text: "30 dias planejados, com listas de compras para 2 e 4 pessoas e um guia para guardar e aproveitar as sobras.", old_price: "R$ 27" },
       { image_url: "/images/af/bonus-2.webp", title: "Mestre dos Temperos", text: "24 misturas e marinadas para frango, carne, porco, peixe, legumes e batata.", old_price: "R$ 27" },
       { image_url: "/images/af/bonus-3.webp", title: "30 Molhos da Casa", text: "Cremosos, de tomate, com ervas e agridoces para acompanhar os pratos.", old_price: "R$ 19" },
       { image_url: "/images/af/bonus-4.webp", title: "30 Sucos Naturais", text: "Verdes, cítricos, vermelhos e refrescantes para servir na hora.", old_price: "R$ 17" },
