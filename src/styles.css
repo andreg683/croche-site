@@ -313,3 +313,13 @@
 }
 
 .af-paragrafos br { display: block; content: ""; margin-top: 0.8rem; }
+
+/* Números do timer: bem grossos, para saltar aos olhos. */
+.af-relogio {
+  font-size: 1.75rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  -webkit-text-stroke: 0.6px currentColor;
+}

@@ -196,7 +196,7 @@ export function OfferTimer({ content }: SectionProps) {
           <T c={content} k="label" />
         </p>
         <p
-          className="mt-1 text-center text-xl font-black leading-none tabular-nums tracking-wide text-ve-title"
+          className="af-relogio mt-1 text-center text-ve-title"
           role="timer"
           aria-label={left === null ? undefined : `Faltam ${Math.floor(left / 3600)} horas e ${Math.floor((left % 3600) / 60)} minutos`}
         >
