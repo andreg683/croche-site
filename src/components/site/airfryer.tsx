@@ -635,7 +635,7 @@ function OfertaSection({ content }: SectionProps) {
                 {i === 0 && after ? (
                   <span className="text-ve-blue">
                     {" "}
-                    (<T c={content} k="after_price" /> <T c={content} k="after_label" />)
+                    <T c={content} k="after_price" /> <T c={content} k="after_label" />
                   </span>
                 ) : null}
               </span>
