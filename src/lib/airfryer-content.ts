@@ -27,7 +27,7 @@ export const AIRFRYER_CONTENT: Record<string, BlockContent> = {
     title: "Acontece aí *na sua casa também?*",
     items: [
       "Todo mês vão embora R$ 200, R$ 300, às vezes quase R$ 500 em delivery",
-      "A Air Fryer fica parada em cima da geladeira, sem uso",
+      "A Air Fryer fica de enfeite na cozinha",
       "Você tenta uma receita nova e ela nunca dá certo",
     ],
     closing: "O aparelho dá conta de *café da manhã, almoço, lanche, jantar e sobremesa*. Só faltava ter a receita certa na mão.",
