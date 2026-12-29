@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { DeadlineField } from "./DeadlineField";
 import { ImageUploadField } from "./ImageUploadField";
 import { emptyItem, type FieldDef, type Json } from "@/lib/blocks";
 
@@ -32,6 +33,17 @@ export function FieldsEditor({ blockKey, fields, value, onChange, depth = 0 }: F
               blockKey={blockKey}
               value={typeof current === "string" ? current : ""}
               onChange={(url) => setField(field.name, url)}
+            />
+          );
+        }
+
+        if (field.type === "deadline") {
+          return (
+            <DeadlineField
+              key={field.name}
+              label={field.label}
+              value={typeof current === "string" ? current : ""}
+              onChange={(next) => setField(field.name, next)}
             />
           );
         }

@@ -29,6 +29,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import type { BlockContent, Json } from "@/lib/blocks";
+import { formatCountdown, parseDeadline } from "@/lib/deadline";
 import { trackInitiateCheckout } from "@/lib/meta-pixel";
 import { appendUtmToUrl } from "@/lib/utm";
 import { T } from "@/components/site/editable";
@@ -182,12 +183,9 @@ function useNow(): number | null {
 /** Contagem para uma data fixa, igual para todo mundo. Some quando o prazo acaba. */
 export function OfferTimer({ content }: SectionProps) {
   const now = useNow();
-  const end = Date.parse(str(content, "deadline"));
-  if (!Number.isFinite(end) || (now !== null && now >= end)) return null;
+  const end = parseDeadline(str(content, "deadline"));
+  if (end === null || (now !== null && now >= end)) return null;
   const left = now === null ? null : Math.floor((end - now) / 1000);
-  const two = (n: number) => String(n).padStart(2, "0");
-  // Horas, minutos e segundos (prazos com mais de um dia somam nas horas).
-  const parts = left === null ? null : [Math.floor(left / 3600), Math.floor((left % 3600) / 60), left % 60];
   return (
     <div className="sticky top-0 z-40 flex items-center justify-center gap-3 border-b border-ve-border bg-ve-bg px-4 py-2 shadow-sm">
       <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-ve-blue text-white">
@@ -200,9 +198,9 @@ export function OfferTimer({ content }: SectionProps) {
         <p
           className="mt-1 text-center text-xl font-black leading-none tabular-nums tracking-wide text-ve-title"
           role="timer"
-          aria-label={parts ? `Faltam ${parts[0]} horas e ${parts[1]} minutos` : undefined}
+          aria-label={left === null ? undefined : `Faltam ${Math.floor(left / 3600)} horas e ${Math.floor((left % 3600) / 60)} minutos`}
         >
-          {parts ? parts.map(two).join(" : ") : "-- : -- : --"}
+          {left === null ? "-- : -- : --" : formatCountdown(left)}
         </p>
       </div>
     </div>

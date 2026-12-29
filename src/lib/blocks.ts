@@ -1,6 +1,6 @@
 import { AIRFRYER_CONTENT } from "@/lib/airfryer-content";
 
-export type FieldType = "text" | "textarea" | "image" | "list" | "stringlist";
+export type FieldType = "text" | "textarea" | "image" | "list" | "stringlist" | "deadline";
 
 export interface FieldDef {
   name: string;
@@ -40,7 +40,7 @@ export const BLOCKS: BlockDef[] = [
     label: "Timer do topo",
     fields: [
       t("label", "Texto acima do relógio"),
-      t("deadline", "Fim da oferta (ano-mês-diaThora, ex.: 2027-01-13T23:59:59-03:00)"),
+      { name: "deadline", label: "Tempo da oferta", type: "deadline" },
     ],
   },
   {
