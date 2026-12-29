@@ -30,7 +30,7 @@ export const AIRFRYER_CONTENT: Record<string, BlockContent> = {
       "A Air Fryer fica de enfeite na cozinha",
       "Você tenta uma receita nova e ela nunca dá certo",
     ],
-    closing: "Sua Air Fryer faz *muito mais* do que você imagina.",
+    closing: 'Sua Air Fryer faz <b style="color: #ffd2ad">MUITO MAIS</b> do que você imagina. Você está desperdiçando dinheiro todo mês.',
   },
   af_solucao: {
     title: "Abra, escolha e *ponha para assar*",
