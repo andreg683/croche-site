@@ -10,7 +10,7 @@ const recipe = (id: string, title: string, time: string, ingredients: string) =>
 /** Conteúdo inicial da página. O que for salvo no painel tem prioridade. */
 export const AIRFRYER_CONTENT: Record<string, BlockContent> = {
   af_timer: {
-    label: "Preço de lançamento até 13/01",
+    label: "A oferta expira em",
     // Prazo único para todos os visitantes (15 dias a partir de 29/12/2026).
     deadline: "2027-01-13T23:59:59-03:00",
   },
