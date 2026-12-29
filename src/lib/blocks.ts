@@ -149,6 +149,8 @@ export const BLOCKS: BlockDef[] = [
       img("image_url", "Imagem"),
       t("title", "Nome do produto"),
       sl("items", "O que está incluído"),
+      t("total_label", "Texto do valor total"),
+      t("total_price", "Valor total riscado"),
       t("price_label", "Texto antes do preço"),
       t("price", "Preço (ex.: R$ 19,90)"),
       t("after_label", "Texto ao lado desse preço, no primeiro item da lista"),

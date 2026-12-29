@@ -10,6 +10,10 @@ describe("conteúdo da página Tudo na Air Fryer", () => {
     assert.equal(list("af_bonus", "items").length, 5);
     assert.equal(AIRFRYER_CONTENT["af_oferta"]?.["price"], "R$ 19,90");
   });
+  it("define o valor total separado do preço da oferta", () => {
+    assert.equal(AIRFRYER_CONTENT["af_oferta"]?.["total_label"], "Valor total");
+    assert.equal(AIRFRYER_CONTENT["af_oferta"]?.["total_price"], "R$ 197");
+  });
   it("só leva ao checkout da Zuptos, ou fica em espera", () => {
     assert.match(String(AIRFRYER_CONTENT["af_oferta"]?.["button_url"]), /^(https:\/\/app\.zuptos\.com\.br\/checkout\/\w+)?$/);
   });

@@ -133,6 +133,8 @@ export const AIRFRYER_CONTENT: Record<string, BlockContent> = {
       "Bônus 5: Air Fryer Sempre Limpa *(custaria R$ 10)*",
       "7 dias de garantia",
     ],
+    total_label: "Valor total",
+    total_price: "R$ 197",
     price_label: "Tudo isso por",
     price: "R$ 19,90",
     // Preço que passa a valer depois do prazo (troca feita à mão, no painel e na Zuptos).

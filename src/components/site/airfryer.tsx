@@ -642,6 +642,12 @@ function OfertaSection({ content }: SectionProps) {
             </li>
           ))}
         </ul>
+        {str(content, "total_label") && str(content, "total_price") ? (
+          <p className="mt-6 flex items-center justify-center gap-2 font-bold text-[var(--ve-price-label)]">
+            <T c={content} k="total_label" />
+            <s className="text-[var(--ve-price-removed)]"><T c={content} k="total_price" /></s>
+          </p>
+        ) : null}
         <p className="mt-6 font-bold text-ve-text">
           <T c={content} k="price_label" />
         </p>
