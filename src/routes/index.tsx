@@ -2,23 +2,18 @@ import { useEffect } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { getAllBlocks } from "@/lib/content.functions";
-import {
-  PageFrame,
-  RevealController,
-  ExitIntentPopup,
-  SECTION_COMPONENTS,
-} from "@/components/site/sections";
-import { NotificationToasts } from "@/components/site/NotificationToasts";
+import { PageFrame, RevealController, SECTION_COMPONENTS } from "@/components/site/airfryer";
 import { getPageLayout } from "@/lib/layout.functions";
 import type { BlockContent } from "@/lib/blocks";
 import { ThemeStyle } from "@/components/site/ThemeStyle";
+import { THEME_KEY } from "@/lib/blocks";
 import type { ThemeConfig } from "@/lib/theme";
 
 const PAGE_URL = "https://tudonaairfryer.vercel.app/";
-const PAGE_TITLE = "301 Receitas de Bolsas de Crochê";
+const PAGE_TITLE = "Tudo na Air Fryer: 300 receitas + 5 bônus";
 const PAGE_DESCRIPTION =
-  "301 receitas de bolsas de crochê, com medidas, montagem e acabamento, para usar, presentear ou vender.";
-const SHARE_IMAGE_URL = new URL("/images/bolsas-share.webp", PAGE_URL).href;
+  "300 receitas para Air Fryer, do café da manhã à sobremesa. Mais de 200 ficam prontas em até 20 minutos.";
+const SHARE_IMAGE_URL = new URL("/images/af/share.webp", PAGE_URL).href;
 
 const blocksQuery = queryOptions({
   queryKey: ["content-blocks"],
@@ -50,7 +45,7 @@ export const Route = createFileRoute("/")({
       { property: "og:image:height", content: "630" },
       {
         property: "og:image:alt",
-        content: "Bolsas de crochê prontas — imagem ilustrativa",
+        content: "Capas do Tudo na Air Fryer e dos cinco bônus",
       },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: PAGE_TITLE },
@@ -82,7 +77,7 @@ function LandingPage() {
 
   return (
     <main className="vt-theme min-h-screen bg-ve-bg">
-      <ThemeStyle theme={data["theme"] as ThemeConfig | undefined} />
+      <ThemeStyle theme={data[THEME_KEY] as ThemeConfig | undefined} />
       <RevealController />
       <PageFrame blocks={data}>
         {layout
@@ -92,9 +87,7 @@ function LandingPage() {
             if (!Section) return null;
             return <Section key={row.block_key} content={data[row.block_key]} />;
           })}
-        <ExitIntentPopup />
       </PageFrame>
-      <NotificationToasts content={data["notificacoes"]} />
     </main>
   );
 }

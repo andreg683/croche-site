@@ -15,7 +15,6 @@ import { Route as AdminLoginRouteImport } from './routes/admin.login'
 import { Route as AdminAdminIndexRouteImport } from './routes/_admin.admin.index'
 import { Route as AdminAdminAnalyticsRouteImport } from './routes/_admin.admin.analytics'
 import { Route as AdminAdminEditorRouteImport } from './routes/_admin.admin.editor'
-import { Route as AdminAdminNotificacoesRouteImport } from './routes/_admin.admin.notificacoes'
 import { Route as AdminAdminOrdemRouteImport } from './routes/_admin.admin.ordem'
 import { Route as AdminAdminScriptsRouteImport } from './routes/_admin.admin.scripts'
 import { Route as AdminAdminBlocosBlockKeyRouteImport } from './routes/_admin.admin.blocos.$blockKey'
@@ -49,11 +48,6 @@ const AdminAdminEditorRoute = AdminAdminEditorRouteImport.update({
   path: '/admin/editor',
   getParentRoute: () => AdminRoute,
 } as any)
-const AdminAdminNotificacoesRoute = AdminAdminNotificacoesRouteImport.update({
-  id: '/admin/notificacoes',
-  path: '/admin/notificacoes',
-  getParentRoute: () => AdminRoute,
-} as any)
 const AdminAdminOrdemRoute = AdminAdminOrdemRouteImport.update({
   id: '/admin/ordem',
   path: '/admin/ordem',
@@ -76,7 +70,6 @@ export interface FileRoutesByFullPath {
   '/admin/login': typeof AdminLoginRoute
   '/admin/analytics': typeof AdminAdminAnalyticsRoute
   '/admin/editor': typeof AdminAdminEditorRoute
-  '/admin/notificacoes': typeof AdminAdminNotificacoesRoute
   '/admin/ordem': typeof AdminAdminOrdemRoute
   '/admin/scripts': typeof AdminAdminScriptsRoute
   '/admin/': typeof AdminAdminIndexRoute
@@ -87,7 +80,6 @@ export interface FileRoutesByTo {
   '/admin/login': typeof AdminLoginRoute
   '/admin/analytics': typeof AdminAdminAnalyticsRoute
   '/admin/editor': typeof AdminAdminEditorRoute
-  '/admin/notificacoes': typeof AdminAdminNotificacoesRoute
   '/admin/ordem': typeof AdminAdminOrdemRoute
   '/admin/scripts': typeof AdminAdminScriptsRoute
   '/admin': typeof AdminAdminIndexRoute
@@ -100,7 +92,6 @@ export interface FileRoutesById {
   '/admin/login': typeof AdminLoginRoute
   '/_admin/admin/analytics': typeof AdminAdminAnalyticsRoute
   '/_admin/admin/editor': typeof AdminAdminEditorRoute
-  '/_admin/admin/notificacoes': typeof AdminAdminNotificacoesRoute
   '/_admin/admin/ordem': typeof AdminAdminOrdemRoute
   '/_admin/admin/scripts': typeof AdminAdminScriptsRoute
   '/_admin/admin/': typeof AdminAdminIndexRoute
@@ -113,7 +104,6 @@ export interface FileRouteTypes {
     | '/admin/login'
     | '/admin/analytics'
     | '/admin/editor'
-    | '/admin/notificacoes'
     | '/admin/ordem'
     | '/admin/scripts'
     | '/admin/'
@@ -124,7 +114,6 @@ export interface FileRouteTypes {
     | '/admin/login'
     | '/admin/analytics'
     | '/admin/editor'
-    | '/admin/notificacoes'
     | '/admin/ordem'
     | '/admin/scripts'
     | '/admin'
@@ -136,7 +125,6 @@ export interface FileRouteTypes {
     | '/admin/login'
     | '/_admin/admin/analytics'
     | '/_admin/admin/editor'
-    | '/_admin/admin/notificacoes'
     | '/_admin/admin/ordem'
     | '/_admin/admin/scripts'
     | '/_admin/admin/'
@@ -193,13 +181,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminAdminEditorRouteImport
       parentRoute: typeof AdminRoute
     }
-    '/_admin/admin/notificacoes': {
-      id: '/_admin/admin/notificacoes'
-      path: '/admin/notificacoes'
-      fullPath: '/admin/notificacoes'
-      preLoaderRoute: typeof AdminAdminNotificacoesRouteImport
-      parentRoute: typeof AdminRoute
-    }
     '/_admin/admin/ordem': {
       id: '/_admin/admin/ordem'
       path: '/admin/ordem'
@@ -227,7 +208,6 @@ declare module '@tanstack/react-router' {
 interface AdminRouteChildren {
   AdminAdminAnalyticsRoute: typeof AdminAdminAnalyticsRoute
   AdminAdminEditorRoute: typeof AdminAdminEditorRoute
-  AdminAdminNotificacoesRoute: typeof AdminAdminNotificacoesRoute
   AdminAdminOrdemRoute: typeof AdminAdminOrdemRoute
   AdminAdminScriptsRoute: typeof AdminAdminScriptsRoute
   AdminAdminIndexRoute: typeof AdminAdminIndexRoute
@@ -237,7 +217,6 @@ interface AdminRouteChildren {
 const AdminRouteChildren: AdminRouteChildren = {
   AdminAdminAnalyticsRoute: AdminAdminAnalyticsRoute,
   AdminAdminEditorRoute: AdminAdminEditorRoute,
-  AdminAdminNotificacoesRoute: AdminAdminNotificacoesRoute,
   AdminAdminOrdemRoute: AdminAdminOrdemRoute,
   AdminAdminScriptsRoute: AdminAdminScriptsRoute,
   AdminAdminIndexRoute: AdminAdminIndexRoute,

@@ -18,7 +18,7 @@ import {
   type TextStyle,
   type ThemeConfig,
 } from "@/lib/theme";
-import { PageFrame, SECTION_COMPONENTS } from "@/components/site/sections";
+import { PageFrame, SECTION_COMPONENTS } from "@/components/site/airfryer";
 import { EditProvider, type PathKey } from "@/components/site/editable";
 import { ThemeStyle } from "@/components/site/ThemeStyle";
 import { FormatToolbar } from "@/components/admin/FormatToolbar";
@@ -27,10 +27,10 @@ import { Input } from "@/components/ui/input";
 
 export const Route = createFileRoute("/_admin/admin/editor")({
   head: () => ({ meta: [
-    { title: "Editor visual — 301 Receitas de Bolsas de Crochê" },
-    { name: "description", content: "Personalize a página de 301 Receitas de Bolsas de Crochê." },
-    { property: "og:title", content: "Editor visual — 301 Receitas de Bolsas de Crochê" },
-    { property: "og:description", content: "Personalize a página de 301 Receitas de Bolsas de Crochê." },
+    { title: "Editor visual — Tudo na Air Fryer" },
+    { name: "description", content: "Personalize a página de Tudo na Air Fryer." },
+    { property: "og:title", content: "Editor visual — Tudo na Air Fryer" },
+    { property: "og:description", content: "Personalize a página de Tudo na Air Fryer." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
     { name: "robots", content: "noindex" },

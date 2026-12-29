@@ -79,9 +79,9 @@
   --color-ve-button-text: var(--ve-button-text);
   --color-ve-link: var(--ve-link);
   --color-ve-footer: var(--ve-footer);
-  --font-ve: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-ve: "Lato", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
-  --font-brand: "Pacifico", "Nunito", cursive;
+  --font-brand: "Lora", Georgia, serif;
 }
 
 :root {
@@ -194,193 +194,122 @@
   outline: 2px solid var(--brand-green);
 }
 
-/* ---------- Sales page (301 Receitas de Bolsas de Crochê) ---------- */
+/* ---------- Página de vendas: Tudo na Air Fryer ---------- */
+/* Cores tiradas do próprio livro: creme, vermelho e marrom-escuro. */
 .vt-theme {
-  --ve-bg: oklch(0.327 0.049 190);
-  --ve-bg-2: oklch(0.376 0.055 183);
-  --ve-card: oklch(0.415 0.055 183);
-  --ve-blue: oklch(0.755 0.123 30);
-  --ve-blue-light: oklch(0.850 0.052 178);
-  --ve-accent: oklch(0.944 0.024 80);
-  --ve-title: oklch(0.981 0.016 80);
-  --ve-text: oklch(0.925 0.014 155);
-  --ve-muted: oklch(0.828 0.026 168);
-  --ve-border: oklch(0.490 0.049 176);
-  --ve-button: var(--ve-blue);
-  --ve-button-text: oklch(0.260 0.037 190);
-  --ve-link: var(--ve-blue-light);
-  --ve-footer: var(--ve-bg);
-  /* legacy tokens used by rich-text highlights */
+  --ve-bg: #fff9ef;
+  --ve-bg-2: #b32b18;
+  --ve-card: #ffffff;
+  --ve-blue: #b32b18;
+  --ve-blue-light: #b32b18;
+  --ve-accent: #fbe6d6;
+  --ve-title: #241d18;
+  --ve-text: #4d3a30;
+  --ve-muted: #674f42;
+  --ve-border: #dbcab6;
+  --ve-button: #b32b18;
+  --ve-button-text: #ffffff;
+  --ve-link: #b32b18;
+  --ve-footer: #6b1d12;
   --brand-green: var(--ve-blue-light);
   --background: var(--ve-bg);
   background-color: var(--ve-bg);
   color: var(--ve-text);
   font-family: var(--font-ve);
 }
+.ve-page { container: page / inline-size; }
+.vt-theme :is(h1, h2, h3) { font-family: "Lora", Georgia, serif; font-weight: 700; }
 
-.ve-page {
-  container: page / inline-size;
+/* Faixas vermelhas: texto claro e botão creme. */
+.af-forte {
+  background-color: var(--ve-bg-2);
+  --ve-title: #fff9ef;
+  --ve-text: #fdeee2;
+  --ve-muted: #f6d9c8;
+  --brand-green: #ffd2ad;
+  --ve-button: #fff9ef;
+  --ve-button-text: #a32513;
 }
-
-.vt-theme a:not(.vt-btn) {
-  color: var(--ve-link);
-}
-
-.ve-glow-text {
-  background: linear-gradient(100deg, var(--ve-blue-light), var(--ve-blue) 55%, var(--ve-accent));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-.ve-hero-title .text-brand-green {
-  background: linear-gradient(100deg, var(--ve-blue-light), var(--ve-blue) 60%, var(--ve-accent));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.ve-grid-bg {
-  background-image:
-    linear-gradient(color-mix(in oklab, var(--ve-blue) 10%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in oklab, var(--ve-blue) 10%, transparent) 1px, transparent 1px);
-  background-size: 44px 44px;
-  mask-image: radial-gradient(ellipse at 50% 30%, black 20%, transparent 70%);
+/* Cartões claros dentro das faixas vermelhas. */
+.af-claro {
+  background-color: #fff9ef;
+  --ve-title: #241d18;
+  --ve-text: #4d3a30;
+  --ve-muted: #674f42;
+  --brand-green: #b32b18;
+  --ve-button: #b32b18;
+  --ve-button-text: #ffffff;
 }
 
-.ve-card {
-  background: linear-gradient(180deg, color-mix(in oklab, var(--ve-card) 92%, var(--ve-blue)), var(--ve-card));
-  border: 1px solid var(--ve-border);
-  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+/* O topo usa um vermelho mais escuro para as fotos aparecerem atrás. */
+.af-topo { background-color: var(--ve-footer); }
+/* Fotos das receitas passando atrás do topo. */
+.af-pratos {
+  position: absolute;
+  inset: 0;
+  background: url("/images/af/grade.webp") 0 0 / 976px auto repeat;
+  opacity: 0.5;
+  animation: af-pratos 60s linear infinite;
 }
-.ve-card:hover {
-  border-color: color-mix(in oklab, var(--ve-blue) 55%, var(--ve-border));
-  box-shadow: 0 18px 40px -22px color-mix(in oklab, var(--ve-blue) 70%, transparent);
-}
-
-.ve-offer {
-  position: relative;
-  background: linear-gradient(160deg, color-mix(in oklab, var(--ve-card) 80%, var(--ve-blue)), var(--ve-bg) 70%);
-  box-shadow:
-    0 0 0 1px color-mix(in oklab, var(--ve-blue-light) 70%, transparent),
-    0 0 40px -6px color-mix(in oklab, var(--ve-blue) 60%, transparent),
-    0 30px 80px -30px color-mix(in oklab, var(--ve-blue) 80%, transparent);
-}
-
-.vt-btn {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  background: linear-gradient(100deg, var(--ve-button), color-mix(in oklab, var(--ve-button) 70%, var(--ve-blue-light)));
-  color: var(--ve-button-text);
-  box-shadow: 0 12px 30px -10px color-mix(in oklab, var(--ve-button) 80%, transparent);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-.vt-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 18px 40px -10px color-mix(in oklab, var(--ve-button) 90%, transparent);
-}
-.vt-btn.ve-btn-ghost {
-  background: transparent;
-  color: var(--ve-title);
-  border: 1px solid var(--ve-border);
-  box-shadow: none;
-}
-.vt-btn.ve-btn-ghost:hover {
-  border-color: var(--ve-blue);
-  box-shadow: none;
-}
-.vt-btn.ve-btn-ghost::after {
-  display: none;
-}
-.vt-btn:active {
-  transform: translateY(0);
-}
-.vt-btn::after {
+.af-pratos::after {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: -1;
-  background: linear-gradient(110deg, transparent 30%, color-mix(in oklab, white 35%, transparent) 50%, transparent 70%);
-  transform: translateX(-120%);
-  animation: ve-shine 4.5s ease-in-out infinite;
+  background: linear-gradient(180deg, rgb(58 14 7 / 0.88), rgb(58 14 7 / 0.3) 48%, rgb(58 14 7 / 0.75));
 }
-@keyframes ve-shine {
-  0%, 70% { transform: translateX(-120%); }
-  100% { transform: translateX(120%); }
+@keyframes af-pratos { to { background-position: -976px 0; } }
+@media (max-width: 800px) {
+  .af-pratos { background-image: url("/images/af/grade-700.webp"); background-size: 488px auto; animation-name: af-pratos-m; animation-duration: 36s; }
+}
+@keyframes af-pratos-m { to { background-position: -488px 0; } }
+
+/* Páginas do livro passando de lado. */
+.af-esteira {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+.af-esteira-trilho { display: flex; width: max-content; animation: af-esteira 48s linear infinite; }
+.af-esteira:hover .af-esteira-trilho { animation-play-state: paused; }
+@keyframes af-esteira { to { transform: translateX(-50%); } }
+
+.vt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  min-height: 58px;
+  width: 100%;
+  max-width: 440px;
+  padding: 18px 34px;
+  border-radius: 60px;
+  background: var(--ve-button);
+  color: var(--ve-button-text);
+  font-size: 1rem;
+  font-weight: 900;
+  line-height: 1.2;
+  cursor: pointer;
+  box-shadow: 0 12px 28px -8px rgb(60 14 6 / 0.55);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  animation: af-pulso 2.4s ease-out infinite;
+}
+.vt-btn:hover { transform: translateY(-2px); }
+.vt-btn:active { transform: translateY(0); }
+.vt-btn:focus-visible { outline: 3px solid var(--ve-title); outline-offset: 3px; }
+.vt-btn:disabled { cursor: not-allowed; opacity: 0.6; animation: none; transform: none; }
+@keyframes af-pulso {
+  0% { box-shadow: 0 12px 28px -8px rgb(60 14 6 / 0.55), 0 0 0 0 color-mix(in srgb, var(--ve-button) 45%, transparent); }
+  70%, 100% { box-shadow: 0 12px 28px -8px rgb(60 14 6 / 0.55), 0 0 0 16px transparent; }
 }
 
-.ve-reveal {
-  transition: opacity 0.7s ease, transform 0.7s ease;
-}
-[data-anim] .ve-reveal:not(.is-in) {
-  opacity: 0;
-  transform: translateY(18px);
-}
-
-@keyframes ve-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-}
-.ve-float {
-  animation: ve-float 7s ease-in-out infinite;
-}
+.ve-reveal { transition: opacity 0.6s ease, transform 0.6s ease; }
+[data-anim] .ve-reveal:not(.is-in) { opacity: 0; transform: translateY(18px); }
 
 @media (prefers-reduced-motion: reduce) {
-  .vt-btn::after, .ve-float { animation: none; }
+  .af-pratos, .vt-btn { animation: none; }
+  .af-esteira { overflow-x: auto; }
+  .af-esteira-trilho { animation: none; }
   [data-anim] .ve-reveal:not(.is-in) { opacity: 1; transform: none; }
 }
 
-/* Editorial craft identity; all colors remain editor-controlled tokens. */
-.vt-theme { letter-spacing: 0; }
-.vt-theme h1, .vt-theme h2 { font-family: "Playfair Display", Georgia, serif; font-weight: 500; text-transform: none; letter-spacing: 0; }
-.vt-theme h3, .vt-theme p, .vt-theme li, .vt-theme span, .vt-theme button { letter-spacing: 0; }
-.vt-theme .ve-card { background: var(--ve-card); border-radius: 8px; }
-.vt-theme .ve-offer { background: var(--ve-card); border: 1px solid var(--ve-blue); border-radius: 8px; box-shadow: 0 16px 60px -36px color-mix(in oklab,var(--ve-blue) 35%,transparent); }
-.vt-theme .vt-btn { border-radius: 6px; background: var(--ve-button); color: var(--ve-button-text); box-shadow: 0 8px 30px -16px var(--ve-button); font-weight: 800; }
-.vt-theme .vt-btn.ve-btn-ghost { background: transparent; color: var(--ve-title); }
-.vt-theme .vt-btn::after { display: none; }
-.ve-glow-text, .ve-hero-title .text-brand-green { background: none; color: var(--ve-blue-light); }
-.perfume-hero { min-height: 680px; }
-/* Hero photo: sits on the right and fades into the page background (no hard edges). */
-.perfume-hero-photo {
-  position: absolute; top: 0; bottom: 0; right: 0;
-  width: min(64%, 1120px); height: 100%;
-  object-fit: cover; object-position: 50% 18%;
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 40%), linear-gradient(to bottom, #000 82%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent 0%, #000 40%), linear-gradient(to bottom, #000 82%, transparent 100%);
-  mask-composite: intersect;
-}
-@container page (min-width: 801px) and (max-width: 1180px) {
-  .perfume-hero-photo { width: 54%; object-position: 58% 18%; }
-}
-@container page (min-width: 1500px) {
-  .perfume-hero-photo {
-    right: calc((100% - 1500px) / 2);
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 40%, #000 90%, transparent 100%), linear-gradient(to bottom, #000 82%, transparent 100%);
-    mask-image: linear-gradient(to right, transparent 0%, #000 40%, #000 90%, transparent 100%), linear-gradient(to bottom, #000 82%, transparent 100%);
-  }
-}
-.perfume-hero-copy { width: 52%; }
-.perfume-hero-title { font-size: 42px; line-height: 1.14; max-width: 600px; text-wrap: balance; }
-.perfume-hero-subtitle { max-width: 510px; font-size: 17px; line-height: 1.75; }
-.perfume-section-number { color: var(--ve-blue-light); font-size: 12px; }
-@container page (max-width: 800px) {
-  .perfume-hero { min-height: auto; padding-bottom: 28px; }
-  .perfume-hero-photo {
-    position: relative; display: block; width: 100%; height: auto; max-height: 460px;
-    aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 12%;
-    -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
-  }
-  .perfume-hero-copy { width: 100%; }
-  .perfume-hero-title { font-size: 36px; }
-  .perfume-hero-subtitle { font-size: 16px; }
-}
-@container page (max-width: 440px) {
-  .perfume-hero-title { font-size: 28px; line-height: 1.18; }
-  .perfume-hero-photo { width: 100%; max-width: 100%; margin-left: 0; }
-  .perfume-hero > .relative.z-10:last-child { padding-top: 24px; padding-bottom: 20px; }
-  .perfume-hero-subtitle { line-height: 1.6; margin-top: 16px; }
-  .perfume-hero-copy > ul { margin-top: 18px; padding-top: 14px; }
-}
+.af-paragrafos br { display: block; content: ""; margin-top: 0.8rem; }

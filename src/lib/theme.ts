@@ -19,20 +19,20 @@ export type ColorKey = (typeof COLOR_KEYS)[number]["key"];
 
 /** Current look of the page (used as "default" for every color control). */
 export const DEFAULT_COLORS: Record<ColorKey, string> = {
-  primary: "#F28E7F",
-  secondary: "#103D3B",
-  tertiary: "#A9DAD0",
-  accent: "#F4EBDD",
-  title: "#FFF8EE",
-  text: "#E0E9E3",
-  textMuted: "#B6CCC5",
-  button: "#F28E7F",
-  buttonText: "#103D3B",
-  background: "#103D3B",
-  sectionBg: "#174B47",
-  card: "#20544F",
-  border: "#3C6B63",
-  link: "#A9DAD0",
+  primary: "#B32B18",
+  secondary: "#6B1D12",
+  tertiary: "#B32B18",
+  accent: "#FBE6D6",
+  title: "#241D18",
+  text: "#4D3A30",
+  textMuted: "#674F42",
+  button: "#B32B18",
+  buttonText: "#FFFFFF",
+  background: "#FFF9EF",
+  sectionBg: "#B32B18",
+  card: "#FFFFFF",
+  border: "#DBCAB6",
+  link: "#B32B18",
 };
 
 export const FONT_GROUPS = [
@@ -62,6 +62,7 @@ export const FONTS: { name: string; weights: string }[] = [
   { name: "Manrope", weights: "300;400;500;600;700;800" },
   { name: "DM Sans", weights: "300;400;500;600;700;800;900" },
   { name: "Merriweather", weights: "300;400;700;900" },
+  { name: "Lora", weights: "400;500;600;700" },
 ];
 
 export interface TextStyle {
@@ -125,7 +126,7 @@ function palette(
 }
 
 export const PALETTES: Palette[] = [
-  { name: "Original 301 Receitas de Bolsas de Crochê", colors: DEFAULT_COLORS },
+  { name: "Original Tudo na Air Fryer", colors: DEFAULT_COLORS },
   palette("Azul profissional", {
     primary: "#1d6fd8",
     secondary: "#14335c",
@@ -339,7 +340,7 @@ export function themeToCss(theme: ThemeConfig | undefined): string {
 export function themeFontsUrl(theme: ThemeConfig | undefined): string | null {
   const used = new Set(Object.values(theme?.fonts ?? {}).filter(Boolean) as string[]);
   const families = FONTS.filter(
-    (f) => used.has(f.name) && f.name !== "Nunito" && f.name !== "Pacifico" && f.name !== "Manrope",
+    (f) => used.has(f.name) && f.name !== "Nunito" && f.name !== "Lora" && f.name !== "Lato",
   );
   if (!families.length) return null;
   return (

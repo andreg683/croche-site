@@ -1,8 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
-import { DEFAULT_CONTENT, type BlockContent } from "@/lib/blocks";
-import { applyContentUpdates } from "@/lib/content-updates";
+import { DEFAULT_CONTENT, EDITABLE_KEYS, type BlockContent } from "@/lib/blocks";
 
 export const getAllBlocks = createServerFn({ method: "GET" }).handler(async () => {
   const key = (process.env["SUPABASE_PUBLISHABLE_KEY"] || import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"])!;
@@ -21,7 +20,8 @@ export const getAllBlocks = createServerFn({ method: "GET" }).handler(async () =
     },
   });
 
-  const { data } = await supabasePublic.from("content_blocks").select("block_key, content");
+  const { data } = await supabasePublic.from("content_blocks").select("block_key, content")
+    .in("block_key", EDITABLE_KEYS);
 
   const blocks: Record<string, BlockContent> = {};
   for (const [k, v] of Object.entries(DEFAULT_CONTENT)) {
@@ -33,5 +33,5 @@ export const getAllBlocks = createServerFn({ method: "GET" }).handler(async () =
       blocks[row.block_key] = { ...(blocks[row.block_key] ?? {}), ...content };
     }
   }
-  return applyContentUpdates(blocks);
+  return blocks;
 });

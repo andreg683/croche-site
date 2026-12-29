@@ -11,10 +11,10 @@ import { Switch } from "@/components/ui/switch";
 
 export const Route = createFileRoute("/_admin/admin/ordem")({
   head: () => ({ meta: [
-    { title: "Ordem e visibilidade — 301 Receitas de Bolsas de Crochê" },
-    { name: "description", content: "Organize as seções da página de crochê." },
-    { property: "og:title", content: "Ordem e visibilidade — 301 Receitas de Bolsas de Crochê" },
-    { property: "og:description", content: "Organize as seções da página de crochê." },
+    { title: "Ordem e visibilidade — Tudo na Air Fryer" },
+    { name: "description", content: "Organize as seções da página de vendas." },
+    { property: "og:title", content: "Ordem e visibilidade — Tudo na Air Fryer" },
+    { property: "og:description", content: "Organize as seções da página de vendas." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
     { name: "robots", content: "noindex" },

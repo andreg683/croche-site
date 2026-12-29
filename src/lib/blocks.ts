@@ -1,4 +1,4 @@
-import { CROCHET_CONTENT } from "@/lib/crochet-content";
+import { AIRFRYER_CONTENT } from "@/lib/airfryer-content";
 
 export type FieldType = "text" | "textarea" | "image" | "list" | "stringlist";
 
@@ -36,247 +36,158 @@ const sl = (name: string, label: string, itemLabel = "Item"): FieldDef => ({
 
 export const BLOCKS: BlockDef[] = [
   {
-    key: "hero",
-    label: "Primeira dobra",
+    key: "af_timer",
+    label: "Timer do topo",
     fields: [
-      t("logo_text", "Logo (texto)"),
-      ta("headline", "Headline (use *asteriscos* para destacar)"),
-      ta("subheadline", "Subheadline"),
-      sl("highlights", "Destaques curtos", "Destaque"),
+      t("label", "Texto acima do relógio"),
+      t("deadline", "Fim da oferta (ano-mês-diaThora, ex.: 2027-01-13T23:59:59-03:00)"),
+    ],
+  },
+  {
+    key: "af_hero",
+    label: "Topo da página",
+    fields: [
+      ta("headline", "Título (use *asteriscos* para destacar)"),
+      ta("subheadline", "Subtítulo"),
+      t("pill", "Faixa abaixo do subtítulo"),
       img("image_url", "Imagem principal"),
-      t("cta_label", "Texto do botão"),
-      t("cta_note", "Informação abaixo do botão"),
+      t("cta_label", "Texto do botão (leva até a oferta)"),
+      sl("highlights", "Destaques abaixo do botão", "Destaque"),
     ],
   },
   {
-    key: "modelos",
-    label: "Modelos da coleção",
+    key: "af_depoimentos",
+    label: "Depoimentos (oculto)",
+    fields: [ta("title", "Título"), list("slides", "Prints de depoimentos reais", "Depoimento", [img("image_url", "Print")])],
+  },
+  {
+    key: "af_problema",
+    label: "O problema",
+    fields: [ta("title", "Título"), sl("items", "Situações", "Situação"), ta("closing", "Texto final")],
+  },
+  {
+    key: "af_solucao",
+    label: "O material (carrossel de páginas)",
     fields: [
       ta("title", "Título"),
       ta("text", "Texto"),
-      list("cards", "Modelos", "Modelo", [
-        img("image_url", "Imagem"),
-        t("title", "Nome do modelo"),
-        t("text", "Detalhe"),
+      list("pages", "Páginas", "Página", [img("image_url", "Imagem"), t("title", "Legenda"), t("text", "Detalhe")]),
+      sl("chips", "Etiquetas", "Etiqueta"),
+    ],
+  },
+  {
+    key: "af_expert",
+    label: "Expert na cozinha",
+    fields: [img("image_url", "Foto"), ta("title", "Título"), ta("text", "Texto")],
+  },
+  {
+    key: "af_receitas",
+    label: "Receitas em destaque",
+    fields: [
+      ta("title", "Título"),
+      ta("text", "Texto"),
+      list("groups", "Grupos", "Grupo", [
+        t("title", "Nome do grupo"),
+        list("items", "Receitas", "Receita", [
+          img("image_url", "Foto"),
+          t("title", "Nome"),
+          t("time", "Tempo"),
+          t("ingredients", "Ingredientes"),
+        ]),
       ]),
-      ta("note", "Observação"),
+      ta("closing_title", "Título final"),
+      ta("closing", "Texto final"),
+      t("cta_label", "Texto do botão (leva até a oferta)"),
     ],
   },
   {
-    key: "para_quem",
-    label: "Identificação (o problema)",
+    key: "af_beneficios",
+    label: "Benefícios",
     fields: [
       ta("title", "Título"),
-      sl("questions", "Perguntas de identificação", "Pergunta"),
-      ta("closing", "Texto de fechamento"),
-    ],
-  },
-  {
-    key: "solucao",
-    label: "Apresentação da solução",
-    fields: [
-      ta("title", "Título"),
-      ta("text", "Texto"),
-      img("image_url", "Mockup do material"),
-      t("image_caption", "Legenda da imagem"),
-      sl("benefits", "Benefícios", "Benefício"),
-    ],
-  },
-  {
-    key: "quais_projetos",
-    label: "Aprendizado e criação",
-    fields: [
-      ta("title", "Título"),
-      ta("text", "Texto"),
-      list("cards", "Categorias", "Categoria", [
-        img("image_url", "Imagem"),
-        t("title", "Tema"),
-        ta("text", "Descrição"),
-      ]),
-      ta("note", "Observação"),
-    ],
-  },
-  {
-    key: "por_dentro",
-    label: "Por dentro do material",
-    fields: [
-      ta("title", "Título"),
-      ta("text", "Texto"),
-      list("pages", "Páginas", "Página", [img("image_url", "Imagem"), t("title", "Legenda")]),
-    ],
-  },
-  {
-    key: "bonus",
-    label: "Bônus de crochê",
-    fields: [
-      ta("title", "Título"),
-      ta("subtitle", "Subtítulo"),
-      list("items", "Materiais complementares", "Bônus", [
-        t("tag", "Numeração"),
-        t("icon", "Ícone (lista, livro, calculadora, iphone, radar, calendario, presente)"),
-        img("image_url", "Imagem (opcional)"),
+      list("items", "Benefícios", "Benefício", [
+        t("icon", "Ícone (dinheiro, relogio, ponto)"),
         t("title", "Título"),
-        ta("text", "Descrição"),
-      ]),
-      ta("footer_text", "Texto final"),
-      ta("footer_description", "Descrição final"),
-      t("cta_label", "Texto do botão (checkout do plano completo)"),
-    ],
-  },
-  {
-    key: "o_que_muda",
-    label: "Transformação (antes e depois)",
-    fields: [
-      ta("title", "Título"),
-      t("before_title", "Título da coluna Antes"),
-      sl("before", "Itens Antes"),
-      t("after_title", "Título da coluna Depois"),
-      sl("after", "Itens Depois"),
-      ta("note", "Observação"),
-    ],
-  },
-  {
-    key: "planos",
-    label: "Oferta (planos)",
-    fields: [
-      ta("title", "Título"),
-      ta("subtitle", "Texto"),
-      list("plans", "Planos", "Plano", [
-        img("image_url", "Imagem do plano"),
-        t("badge", "Selo (plano em destaque)"),
-        t("name", "Nome do plano"),
-        ta("description", "Descrição curta"),
-        t("old_price", "Preço anterior (riscado, opcional)"),
-        t("price", "Preço"),
-        t("price_note", "Detalhe do preço"),
-        t("access_title", "Título da lista de acesso"),
-        sl("items", "Itens do plano"),
-        t("bonus_title", "Título dos bônus exclusivos"),
-        ta("offer_highlight", "Chamada de destaque da oferta"),
-        t("button_text", "Texto do botão"),
-        t("button_url", "URL do botão (checkout)"),
+        ta("text", "Texto"),
       ]),
     ],
   },
   {
-    key: "faq",
-    label: "Objeções (perguntas)",
+    key: "af_bonus",
+    label: "Bônus",
     fields: [
-      t("title", "Título"),
-      list("items", "Perguntas", "Pergunta", [t("question", "Pergunta"), ta("answer", "Resposta")]),
+      ta("title", "Título"),
+      ta("text", "Texto"),
+      list("items", "Bônus", "Bônus", [img("image_url", "Capa"), t("title", "Título"), ta("text", "Descrição")]),
+      t("tag", "Selo de cada bônus"),
+      t("cta_label", "Texto do botão (leva até a oferta)"),
     ],
   },
   {
-    key: "garantia",
+    key: "af_instagram",
+    label: "Instagram e comentários (oculto)",
+    fields: [
+      ta("title", "Título"),
+      img("image_url", "Foto do perfil"),
+      t("handle", "Usuário do Instagram (sem @)"),
+      t("name", "Nome"),
+      t("stats", "Números do perfil (ex.: 1.200 seguidores)"),
+      ta("bio", "Bio"),
+      ta("text", "Texto"),
+      list("slides", "Prints de comentários reais", "Comentário", [img("image_url", "Print")]),
+    ],
+  },
+  {
+    key: "af_oferta",
+    label: "Oferta (preço e checkout)",
+    fields: [
+      img("image_url", "Imagem"),
+      t("title", "Nome do produto"),
+      sl("items", "O que está incluído"),
+      t("price_label", "Texto antes do preço"),
+      t("price", "Preço (ex.: R$ 19,90)"),
+      t("price_note", "Detalhe do preço"),
+      t("button_text", "Texto do botão"),
+      t("button_url", "Link do botão (checkout)"),
+      t("note", "Informação abaixo do cartão"),
+    ],
+  },
+  {
+    key: "af_garantia",
     label: "Garantia",
-    fields: [
-      t("badge_text", "Texto do selo"),
-      img("badge_image_url", "Imagem do selo (opcional)"),
-      t("title", "Título"),
-      ta("text", "Texto"),
-      sl("trust_items", "Informações de segurança", "Informação"),
-      t("cta_label", "Texto do botão"),
-    ],
+    fields: [ta("title", "Título"), ta("text", "Texto"), sl("items", "Etiquetas", "Etiqueta")],
   },
   {
-    key: "sobre_criador",
-    label: "Como funciona",
-    fields: [ta("title", "Título"), list("items", "Respostas", "Resposta", [t("question", "Pergunta"), ta("answer", "Resposta")])],
-  },
-  {
-    key: "fechamento",
-    label: "Fechamento",
+    key: "af_faq",
+    label: "Perguntas frequentes",
     fields: [
       ta("title", "Título"),
-      ta("text", "Texto"),
-      t("cta_label", "Texto do botão (leva ao checkout do plano em destaque)"),
-      t("note", "Informação abaixo do botão"),
+      list("items", "Perguntas", "Pergunta", [t("question", "Pergunta"), ta("answer", "Resposta")]),
+      t("cta_label", "Texto do botão (leva até a oferta)"),
     ],
   },
-  {
-    key: "footer",
-    label: "Rodapé",
-    fields: [ta("text", "Texto")],
-  },
-  {
-    key: "resultados",
-    label: "Resultados (oculto)",
-    fields: [
-      ta("title", "Título"),
-      list("slides", "Slides do carrossel", "Slide", [
-        img("image_url", "Foto do print"),
-        list("messages", "Mensagens", "Mensagem", [t("text", "Texto"), t("time", "Hora")]),
-      ]),
-    ],
-  },
-  {
-    key: "compre_agora",
-    label: "Compre agora (oculto)",
-    fields: [
-      ta("title", "Título"),
-      ta("text", "Texto"),
-      list("steps", "Passos", "Passo", [t("text", "Texto")]),
-      ta("warning", "Aviso"),
-      list("images", "Imagens", "Imagem", [img("image_url", "Imagem")]),
-      t("cta_label", "Texto do botão"),
-    ],
-  },
+  { key: "af_rodape", label: "Rodapé", fields: [ta("text", "Texto")] },
 ];
 
-/** Blocks hidden from the page by default (can be turned on in "Ordem"). */
-export const HIDDEN_BY_DEFAULT = ["resultados", "compre_agora"];
+/** Seções que nascem ocultas: só aparecem quando forem ligadas em "Ordem e Visibilidade". */
+export const HIDDEN_BY_DEFAULT = ["af_depoimentos", "af_instagram"];
 
 export const BLOCK_KEYS = BLOCKS.map((b) => b.key);
 
-export const POPUP_KEY = "popup";
-
-/** Conteúdo editável que não é uma seção da página (fora de "Ordem e Visibilidade"). */
-export const EXTRA_BLOCKS: BlockDef[] = [
-  {
-    key: POPUP_KEY,
-    label: "Pop-up (oferta ao clicar no Plano Básico)",
-    fields: [
-      t("badge", "Selo do topo"),
-      ta("title", "Título"),
-      ta("text", "Texto antes do preço"),
-      t("price", "Preço (ex.: R$ 14,90)"),
-      ta("description", "Texto depois do preço"),
-      sl("items", "O que está incluído"),
-      t("button_text", "Texto do botão ({preco} vira o preço acima)"),
-      t("button_url", "Link do botão (checkout)"),
-      ta("decline_text", "Texto para recusar ({preco_basico} vira o preço do Plano Básico)"),
-    ],
-  },
-];
-
 export function getBlockDef(key: string): BlockDef | undefined {
-  return [...BLOCKS, ...EXTRA_BLOCKS].find((b) => b.key === key);
+  return BLOCKS.find((b) => b.key === key);
 }
 
 export type Json = string | number | boolean | null | Json[] | { [key: string]: Json };
 
 export type BlockContent = Record<string, Json>;
 
-export const DEFAULT_CONTENT: Record<string, BlockContent> = {
-  ...CROCHET_CONTENT,
-  notificacoes: {
-    enabled: false,
-    vagas_restantes: 0,
-    items: [],
-  },
-};
+export const DEFAULT_CONTENT: Record<string, BlockContent> = AIRFRYER_CONTENT;
 
-export const NOTIFICACOES_KEY = "notificacoes";
 export const CUSTOM_SCRIPTS_KEY = "custom_scripts";
 
-export const THEME_KEY = "theme";
-export const EDITABLE_KEYS = [...BLOCK_KEYS, POPUP_KEY, NOTIFICACOES_KEY, CUSTOM_SCRIPTS_KEY, THEME_KEY];
-
-export interface NotificacaoItem {
-  text: string;
-  spawn_delay_seconds: number;
-  duration_seconds: number;
-}
+export const THEME_KEY = "af_theme";
+export const EDITABLE_KEYS = [...BLOCK_KEYS, CUSTOM_SCRIPTS_KEY, THEME_KEY];
 
 export function emptyItem(fields: FieldDef[]): Record<string, Json> {
   const item: Record<string, Json> = {};

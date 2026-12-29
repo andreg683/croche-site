@@ -10,10 +10,10 @@ import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/_admin/admin/blocos/$blockKey")({
   head: () => ({ meta: [
-    { title: "Editar bloco — 301 Receitas de Bolsas de Crochê" },
-    { name: "description", content: "Edite o conteúdo da página de crochê." },
-    { property: "og:title", content: "Editar bloco — 301 Receitas de Bolsas de Crochê" },
-    { property: "og:description", content: "Edite o conteúdo da página de crochê." },
+    { title: "Editar bloco — Tudo na Air Fryer" },
+    { name: "description", content: "Edite o conteúdo da página de vendas." },
+    { property: "og:title", content: "Editar bloco — Tudo na Air Fryer" },
+    { property: "og:description", content: "Edite o conteúdo da página de vendas." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
     { name: "robots", content: "noindex" },

@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { EDITABLE_KEYS, type BlockContent } from "@/lib/blocks";
+import { EDITABLE_KEYS, HIDDEN_BY_DEFAULT, type BlockContent } from "@/lib/blocks";
 
 export const saveBlock = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
@@ -12,9 +12,20 @@ export const saveBlock = createServerFn({ method: "POST" })
     return input;
   })
   .handler(async ({ data, context }) => {
-    const { error } = await context.supabase
+    const { data: updated, error } = await context.supabase
       .from("content_blocks")
-      .upsert({ block_key: data.blockKey, content: data.content }, { onConflict: "block_key" });
+      .update({ content: data.content })
+      .eq("block_key", data.blockKey)
+      .select("block_key");
     if (error) throw new Error(error.message);
+    if (!updated || updated.length === 0) {
+      // Primeira vez: salvar o conteúdo de uma seção oculta não pode torná-la visível.
+      const { error: insertError } = await context.supabase.from("content_blocks").insert({
+        block_key: data.blockKey,
+        content: data.content,
+        enabled: !HIDDEN_BY_DEFAULT.includes(data.blockKey),
+      });
+      if (insertError) throw new Error(insertError.message);
+    }
     return { ok: true };
   });
