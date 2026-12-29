@@ -187,16 +187,17 @@ export function OfferTimer({ content }: SectionProps) {
   if (end === null || (now !== null && now >= end)) return null;
   const left = now === null ? null : Math.floor((end - now) / 1000);
   return (
-    <div className="sticky top-0 z-40 flex items-center justify-center gap-3 border-b border-ve-border bg-ve-bg px-4 py-2 shadow-sm">
-      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-ve-blue text-white">
-        <Clock className="h-5 w-5" aria-hidden />
-      </span>
-      <div>
+    <div className="sticky top-0 z-40 flex justify-center border-b border-ve-border bg-ve-bg px-4 py-2 shadow-sm">
+      {/* O ícone fica fora do bloco para o texto e os números ficarem no centro exato da tela. */}
+      <div className="relative text-center">
+        <span className="absolute right-full top-1/2 mr-3 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full bg-ve-blue text-white">
+          <Clock className="h-[18px] w-[18px]" aria-hidden />
+        </span>
         <p className="text-[10px] font-black uppercase leading-none tracking-wider text-ve-blue">
           <T c={content} k="label" />
         </p>
         <p
-          className="af-relogio mt-1 text-center text-ve-title"
+          className="af-relogio mt-1.5 text-ve-title"
           role="timer"
           aria-label={left === null ? undefined : `Faltam ${Math.floor(left / 3600)} horas e ${Math.floor((left % 3600) / 60)} minutos`}
         >
