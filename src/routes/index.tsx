@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { getAllBlocks } from "@/lib/content.functions";
 import { PageFrame, RevealController, SECTION_COMPONENTS } from "@/components/site/airfryer";
+import { DepthTracker } from "@/components/site/DepthTracker";
 import { getPageLayout } from "@/lib/layout.functions";
 import type { BlockContent } from "@/lib/blocks";
 import { ThemeStyle } from "@/components/site/ThemeStyle";
@@ -86,6 +87,7 @@ function LandingPage() {
     <main className="vt-theme min-h-screen bg-ve-bg">
       <ThemeStyle theme={data[THEME_KEY] as ThemeConfig | undefined} />
       <RevealController />
+      <DepthTracker />
       <PageFrame>
         {layout
           .filter((row) => row.enabled && SECTION_COMPONENTS[row.block_key])

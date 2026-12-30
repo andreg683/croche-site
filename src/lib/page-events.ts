@@ -1,6 +1,7 @@
+import type { FunnelEvent } from "./funnel";
 import { getStoredUtm } from "./utm";
 
-export type PageEventType = "pageview" | "initiate_checkout";
+export type PageEventType = "pageview" | "initiate_checkout" | FunnelEvent;
 
 /**
  * Registra o evento no banco, em paralelo ao Pixel/CAPI. Nunca lança.

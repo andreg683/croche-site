@@ -4,6 +4,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { getAnalytics, resetAnalytics, type AnalyticsPeriod } from "@/lib/analytics.functions";
+import { FUNNEL_STEPS } from "@/lib/funnel";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/_admin/admin/analytics")({
@@ -37,6 +38,42 @@ function rate(checkouts: number, pageviews: number): string {
 function formatDate(iso: string): string {
   const [y, m, d] = iso.split("-");
   return `${d}/${m}/${y}`;
+}
+
+/** Até onde as visitas chegam na página. Tudo é comparado com quem abriu a página. */
+function FunnelCard({ counts }: { counts: number[] | undefined }) {
+  const opened = counts?.[0] ?? 0;
+  return (
+    <div className="rounded-lg border border-border bg-card p-4">
+      <h2 className="font-semibold text-foreground">Até onde as pessoas vão</h2>
+      <p className="text-sm text-muted-foreground">
+        De cada 100 visitas, quantas chegam a cada parte. Conta a partir do dia em que a medição foi ligada.
+      </p>
+      {counts && opened === 0 ? (
+        <p className="mt-4 text-sm text-muted-foreground">Nenhuma visita medida neste período.</p>
+      ) : (
+        <ul className="mt-4 space-y-3">
+          {FUNNEL_STEPS.map((step, i) => {
+            const n = counts?.[i] ?? 0;
+            const share = opened ? Math.min(100, (n / opened) * 100) : 0;
+            return (
+              <li key={step.event}>
+                <div className="flex justify-between gap-3 text-sm">
+                  <span className="text-foreground">{step.label}</span>
+                  <span className="tabular-nums text-muted-foreground">
+                    {counts ? `${Math.round(share)}% (${n})` : "—"}
+                  </span>
+                </div>
+                <div className="mt-1 h-2 rounded-full bg-muted">
+                  <div className="h-2 rounded-full bg-primary" style={{ width: `${share}%` }} />
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </div>
+  );
 }
 
 function AnalyticsPage() {
@@ -115,6 +152,8 @@ function AnalyticsPage() {
           </div>
         ))}
       </div>
+
+      <FunnelCard counts={data?.funnel} />
 
       <div className="overflow-x-auto rounded-lg border border-border bg-card">
         <table className="w-full text-sm">

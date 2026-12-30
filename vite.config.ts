@@ -10,7 +10,8 @@ export default defineConfig({
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
-    server: { entry: "server" },
+    // inlineCss: o estilo vai dentro da página, sem esperar outro arquivo antes da primeira tela.
+    server: { entry: "server", build: { inlineCss: true } },
   },
   // A Vercel guarda a página pronta e entrega na hora, renovando a cada 30 s.
   // allowQuery vazio: visitas com utm/fbclid diferentes usam a mesma cópia (o rastreamento lê a URL no navegador).
