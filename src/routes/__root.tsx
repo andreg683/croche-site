@@ -11,8 +11,7 @@ import {
 import type { ErrorComponentProps } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
-// Importado assim (e não com ?url) para o build embutir o estilo na página.
-import "../styles.css";
+import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { trackPageView } from "@/lib/meta-pixel";
 import { captureUtm } from "@/lib/utm";
@@ -93,6 +92,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
+      {
+        rel: "stylesheet",
+        href: appCss,
+      },
       { rel: "icon", href: "/af-48.png", type: "image/png", sizes: "48x48" },
       { rel: "icon", href: "/af-192.png", type: "image/png", sizes: "192x192" },
       { rel: "apple-touch-icon", href: "/af-180.png", sizes: "180x180" },
