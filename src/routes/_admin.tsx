@@ -1,11 +1,15 @@
 import { createFileRoute, Link, Outlet, redirect, useRouter } from "@tanstack/react-router";
-import { supabase } from "@/integrations/supabase/client";
 import { BLOCKS } from "@/lib/blocks";
 import { Button } from "@/components/ui/button";
+import { Toaster } from "@/components/ui/sonner";
+
+// O beforeLoad vai no arquivo principal do site; importar aqui dentro mantém o Supabase fora da página de vendas.
+const loadSupabase = async () => (await import("@/integrations/supabase/client")).supabase;
 
 export const Route = createFileRoute("/_admin")({
   ssr: false,
   beforeLoad: async () => {
+    const supabase = await loadSupabase();
     const { data, error } = await supabase.auth.getUser();
     if (error || !data.user) throw redirect({ to: "/admin/login" });
     return { user: data.user };
@@ -22,12 +26,14 @@ function AdminLayout() {
   const router = useRouter();
 
   async function signOut() {
+    const supabase = await loadSupabase();
     await supabase.auth.signOut();
     await router.navigate({ to: "/admin/login", replace: true });
   }
 
   return (
     <div className="flex min-h-screen flex-col bg-muted/30 md:flex-row">
+      <Toaster />
       <aside className="border-b border-border bg-card p-4 md:w-72 md:border-b-0 md:border-r">
         <Link to="/admin" className="block text-lg font-bold text-foreground">
           Painel Tudo na Air Fryer

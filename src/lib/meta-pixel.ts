@@ -1,15 +1,14 @@
 import { sendMetaEvent } from "./meta-capi.functions";
 import { utmEventFields } from "./utm";
 import { logPageEvent } from "./page-events";
-
-
-/** Todos recebem os mesmos eventos no navegador. O envio pelo servidor (CAPI) fica em meta-capi.functions.ts. */
-export const META_PIXEL_IDS = ["1205648081987613", "2394379248060708"] as const;
+import { META_PIXEL_IDS } from "./meta-pixel-ids";
 
 declare global {
   interface Window {
     fbq?: ((...args: unknown[]) => void) & { queue?: unknown[] };
     _fbq?: unknown;
+    /** PageView já enviado pelo script do <head> (early-pixel.ts). */
+    __pageViewId?: string;
   }
 }
 
@@ -84,9 +83,11 @@ async function capi(
 export function trackPageView(): void {
   if (typeof window === "undefined") return;
   initMetaPixel();
-  const eventId = newEventId();
+  const early = window.__pageViewId;
+  delete window.__pageViewId;
+  const eventId = early ?? newEventId();
   const utm = utmEventFields();
-  window.fbq?.("track", "PageView", { ...utm }, { eventID: eventId });
+  if (!early) window.fbq?.("track", "PageView", { ...utm }, { eventID: eventId });
   logPageEvent("pageview");
   void capi("PageView", eventId, Object.keys(utm).length ? utm : undefined);
 }

@@ -12,4 +12,8 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  // A Vercel guarda a página pronta e entrega na hora, renovando a cada 30 s.
+  // allowQuery vazio: visitas com utm/fbclid diferentes usam a mesma cópia (o rastreamento lê a URL no navegador).
+  // (os tipos do pacote ainda não listam routeRules, mas ele repassa a opção ao Nitro)
+  nitro: { routeRules: { "/": { isr: { expiration: 30, allowQuery: [] } } } } as object,
 });

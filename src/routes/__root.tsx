@@ -12,10 +12,10 @@ import type { ErrorComponentProps } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { Toaster } from "@/components/ui/sonner";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { trackPageView } from "@/lib/meta-pixel";
 import { captureUtm } from "@/lib/utm";
+import { EARLY_PIXEL_SCRIPT } from "@/lib/early-pixel";
 import { CustomHeadScripts } from "@/components/site/CustomHeadScripts";
 import { installAssetRecovery } from "@/lib/recover-assets";
 
@@ -99,11 +99,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/af-48.png", type: "image/png", sizes: "48x48" },
       { rel: "icon", href: "/af-192.png", type: "image/png", sizes: "192x192" },
       { rel: "apple-touch-icon", href: "/af-180.png", sizes: "180x180" },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Lato:wght@400;700;900&family=Nunito:wght@400;600;800&display=swap",
-      },
     ],
   }),
   shellComponent: RootShell,
@@ -116,6 +111,7 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="pt-BR">
       <head>
+        <script dangerouslySetInnerHTML={{ __html: EARLY_PIXEL_SCRIPT }} />
         <HeadContent />
         <script
           dangerouslySetInnerHTML={{
@@ -146,7 +142,6 @@ function RootComponent() {
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <CustomHeadScripts />
       <Outlet />
-      <Toaster />
     </QueryClientProvider>
   );
 }

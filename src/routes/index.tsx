@@ -52,7 +52,14 @@ export const Route = createFileRoute("/")({
       { name: "twitter:description", content: PAGE_DESCRIPTION },
       { name: "twitter:image", content: SHARE_IMAGE_URL },
     ],
-    links: [{ rel: "canonical", href: PAGE_URL }],
+    links: [
+      { rel: "canonical", href: PAGE_URL },
+      // O que aparece primeiro na tela: letras e fundo do topo.
+      { rel: "preload", href: "/fonts/lora.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" },
+      { rel: "preload", href: "/fonts/lato-400.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" },
+      { rel: "preload", href: "/images/af/grade-700.webp", as: "image", media: "(max-width: 800px)", fetchPriority: "high" },
+      { rel: "preload", href: "/images/af/grade.webp", as: "image", media: "(min-width: 801px)", fetchPriority: "high" },
+    ],
   }),
   component: LandingPage,
 });
